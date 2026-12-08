@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hemanth Kumar | AI and backend engineer</title>
+<meta name="description" content="Hemanth Kumar builds AI agents and the backend around them: runtime security, retrieval, evaluation and full-stack products. B.Tech CSE 2027, Tirupati.">
+<link rel="canonical" href="https://hemanthkumar1012.github.io/Hemanth-kumar-portfolio/portfolio-v3.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hemanth Kumar | AI and backend engineer">
+<meta property="og:description" content="AI agents with checks, approvals and an audit trail. Try the live agent request path on the page.">
+<meta property="og:url" content="https://hemanthkumar1012.github.io/Hemanth-kumar-portfolio/portfolio-v3.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F3F5F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C2360" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F5F8; --dot:#CBD5E3; --panel:#FFFFFF;
+  --ink:#0E1F45; --ink-2:#4A5B80; --rule:#0E1F45;
+  --line:#2D5BD7; --line-soft:#D6E0F7;
+  --red:#C8203A; --red-soft:#FBE3E7;
+  --yellow:#E3A400; --yellow-soft:#FFF3CF;
+  --green:#14804A; --green-soft:#DDF3E6;
+  --off:#A9B4C8; --on-line:#FFFFFF;
+  --sans:"Archivo", "Arial Narrow", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --wrap:1180px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#0C2360; --dot:#21428F; --panel:#0F2B70;
+    --ink:#EEF3FF; --ink-2:#B3C3EA; --rule:#C9D7FA;
+    --line:#9DBBFF; --line-soft:#1E3F8E;
+    --red:#FF7487; --red-soft:#4A1F4F;
+    --yellow:#FFCB45; --yellow-soft:#4A4430;
+    --green:#5BDB96; --green-soft:#17504A;
+    --off:#5A72AE; --on-line:#0C2360;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  margin:0; color:var(--ink); font-family:var(--sans); font-size:17px; line-height:1.6;
+  font-variation-settings:"wdth" 100;
+  background-color:var(--paper);
+  background-image:radial-gradient(var(--dot) 1px, transparent 1.3px);
+  background-size:22px 22px;
+}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+:focus-visible{outline:2.5px solid var(--line);outline-offset:3px;border-radius:2px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 14px;z-index:50}
+.skip:focus{left:8px}
+.cond{font-variation-settings:"wdth" 75}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:60px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-variation-settings:"wdth" 120;letter-spacing:-.01em}
+.mark svg{width:30px;height:30px;color:var(--line)}
+.nav{display:flex;gap:22px;margin-left:auto}
+.nav a{text-decoration:none;font-weight:600;font-variation-settings:"wdth" 88;color:var(--ink-2);padding:4px 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav a[aria-current="true"]{color:var(--ink);border-color:var(--line)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);
+  font:inherit;font-weight:700;font-variation-settings:"wdth" 92;font-size:.95rem;padding:9px 16px;border-radius:999px;text-decoration:none;cursor:pointer;line-height:1.2}
+.btn:hover{background:var(--line);border-color:var(--line);color:var(--on-line)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.small{font-size:.85rem;padding:6px 12px}
+@media (max-width:760px){.nav{display:none}.top .btn{margin-left:auto}}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:48px;align-items:start}
+.hero-intro{position:sticky;top:96px}
+.name{margin:0;font-weight:820;font-variation-settings:"wdth" 125;font-size:clamp(3.4rem,7.4vw,6.9rem);line-height:.86;letter-spacing:-.035em}
+.name span{display:block}
+.lead{font-size:1.32rem;line-height:1.45;max-width:30ch;margin:28px 0 26px;font-variation-settings:"wdth" 96}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.facts{margin:36px 0 0;display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;font-size:.95rem;max-width:460px}
+.facts dt{font-variation-settings:"wdth" 75;font-weight:650;color:var(--ink-2)}
+.facts dd{margin:0}
+.reel{margin-top:28px;border:2px solid var(--rule);background:var(--panel);padding:6px;max-width:460px}
+.reel figcaption{font-size:.8rem;color:var(--ink-2);padding:6px 4px 2px;font-variation-settings:"wdth" 80}
+@media (max-width:980px){.hero .wrap{grid-template-columns:1fr}.hero-intro{position:static}}
+
+/* ---------- circuit panel ---------- */
+.sheet{background:var(--panel);border:2px solid var(--rule);outline:1px solid var(--rule);outline-offset:4px;margin:5px}
+.sheet-head{padding:18px 20px 14px;border-bottom:1.5px solid var(--line-soft)}
+.sheet-head h2{margin:0 0 4px;font-size:1.18rem;font-variation-settings:"wdth" 108;font-weight:750;letter-spacing:-.01em}
+.sheet-head p{margin:0;color:var(--ink-2);font-size:.92rem;line-height:1.45}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pick{font:inherit;font-size:.86rem;font-weight:600;font-variation-settings:"wdth" 85;border:1.5px solid var(--line);background:transparent;color:var(--ink);
+  padding:6px 11px;border-radius:4px;cursor:pointer;text-align:left;line-height:1.25}
+.pick:hover{background:var(--line-soft)}
+.pick[aria-pressed="true"]{background:var(--line);color:var(--on-line)}
+.own{display:flex;gap:8px;margin-top:10px}
+.own input{flex:1;min-width:0;font:inherit;font-size:.92rem;padding:8px 11px;border:1.5px solid var(--off);border-radius:4px;background:var(--paper);color:var(--ink)}
+.own input:focus{border-color:var(--line);outline:none;box-shadow:0 0 0 3px var(--line-soft)}
+
+.path{list-style:none;margin:0;padding:10px 20px 6px}
+.stage{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;min-height:62px}
+.sym{position:relative;display:flex;justify-content:center}
+.sym::before,.sym::after{content:"";position:absolute;left:50%;top:0;width:2px;margin-left:-1px;height:100%;background:var(--line-soft)}
+.sym::after{height:0;background:var(--line);transition:height .32s ease}
+.stage:first-child .sym::before,.stage:first-child .sym::after{top:20px}
+.stage:last-child .sym::before{height:20px}
+.stage.on .sym::after{height:100%}
+.stage:first-child.on .sym::after{height:calc(100% - 20px)}
+.stage:last-child.on .sym::after{height:20px}
+.stage.cut .sym::before{background:repeating-linear-gradient(var(--off) 0 4px,transparent 4px 8px)}
+.sym svg{position:relative;z-index:1;width:40px;height:40px;margin-top:2px;background:var(--panel);color:var(--off);transition:color .25s}
+.stage.on .sym svg{color:var(--line)}
+.stage.pass .sym svg{color:var(--green)}
+.stage.warn .sym svg{color:var(--yellow)}
+.stage.fail .sym svg{color:var(--red)}
+.lever{transform-origin:20px 30px;transition:transform .35s ease}
+.stage.fail .lever{transform:rotate(-40deg)}
+.stage.fail .sym::after{height:22px}
+.lamp-glow{opacity:0;transition:opacity .35s}
+.stage.pass .lamp-glow{opacity:.28}
+.body{padding:6px 0 12px}
+.stage-name{font-weight:700;font-variation-settings:"wdth" 82;font-size:.98rem;line-height:1.3;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.state{font-size:.78rem;font-weight:650;padding:1px 7px;border-radius:3px;background:var(--line-soft);color:var(--ink-2)}
+.pass .state{background:var(--green-soft);color:var(--green)}
+.warn .state{background:var(--yellow-soft);color:var(--ink)}
+.fail .state{background:var(--red-soft);color:var(--red)}
+.stage-detail{margin:2px 0 0;font-size:.88rem;line-height:1.45;color:var(--ink-2);min-height:1.2em}
+.stage.idle .stage-name{color:var(--off)}
+.factors{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.factors span{font-size:.76rem;border:1px solid var(--off);border-radius:3px;padding:0 6px;color:var(--ink-2)}
+.approve{display:flex;gap:8px;margin-top:8px}
+.approve .btn{font-size:.82rem;padding:6px 13px}
+.approve .btn.go{background:var(--green);border-color:var(--green);color:var(--on-line)}
+.approve .btn.go:hover{filter:brightness(1.1)}
+@media (prefers-reduced-motion:no-preference){.approve .btn.go{animation:nudge 1.6s ease-in-out 2}}
+@keyframes nudge{50%{box-shadow:0 0 0 6px var(--green-soft)}}
+
+.audit{border-top:1.5px solid var(--line-soft);padding:14px 20px 16px}
+.audit-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.audit h3{margin:0;font-size:.98rem;font-variation-settings:"wdth" 90;font-weight:720}
+.audit-tools{display:flex;gap:12px}
+.linkbtn{font:inherit;font-size:.84rem;font-weight:600;background:none;border:0;padding:0;color:var(--line);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.chain{list-style:none;margin:10px 0 0;padding:0;font-size:.82rem}
+.chain li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;padding:5px 0;border-top:1px dashed var(--line-soft);align-items:baseline}
+.chain li:first-child{border-top:0}
+.chain .seq{color:var(--ink-2);font-variant-numeric:tabular-nums}
+.chain .h{font-family:var(--mono);font-size:.74rem;color:var(--ink-2);white-space:nowrap}
+.chain li.tampered{background:var(--red-soft)}
+.chain-empty{color:var(--ink-2);font-size:.85rem;margin:8px 0 0}
+.verdict{margin:8px 0 0;font-size:.85rem;font-weight:600}
+.verdict.ok{color:var(--green)} .verdict.bad{color:var(--red)}
+.title-block{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--rule);font-size:.76rem;font-variation-settings:"wdth" 80}
+.title-block div{padding:6px 10px;border-right:1.5px solid var(--rule);border-top:1.5px solid var(--rule)}
+.title-block div:nth-child(-n+2){border-top:0}
+.title-block div:nth-child(2n){border-right:0}
+.title-block b{display:block;font-weight:600;color:var(--ink-2)}
+.title-block a{font-weight:600}
+
+/* ---------- sections ---------- */
+section{scroll-margin-top:70px}
+.sec{padding:84px 0;border-top:2px solid var(--rule)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:40px}
+.sec-head h2{margin:0;font-weight:800;font-variation-settings:"wdth" 118;font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:.95;letter-spacing:-.03em}
+.sec-head p{margin:0;max-width:52ch;color:var(--ink-2)}
+@media (max-width:760px){.sec-head{grid-template-columns:1fr}.sec{padding:64px 0}}
+
+/* ---------- projects ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.filters .label{font-variation-settings:"wdth" 80;font-weight:600;color:var(--ink-2);margin-right:4px}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:.84rem;color:var(--ink-2);margin:0 0 18px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:22px;height:14px;border:1.5px solid var(--line);border-radius:2px;background:var(--panel)}
+.legend i.io{border-radius:999px}
+.legend i.gate{border-color:var(--yellow);box-shadow:inset 4px 0 var(--yellow)}
+.projects{list-style:none;margin:0;padding:0}
+.project{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:20px 48px;padding:30px 0 34px;border-top:1.5px solid var(--rule)}
+.project[hidden]{display:none}
+.project h3{margin:0;font-size:clamp(1.6rem,2.8vw,2.1rem);line-height:1;font-weight:780;font-variation-settings:"wdth" 112;letter-spacing:-.02em}
+.project .tags{margin:8px 0 0;font-size:.84rem;color:var(--ink-2);font-variation-settings:"wdth" 80;font-weight:600}
+.project .line{margin:12px 0 0;max-width:62ch;font-size:1.05rem}
+.flow{list-style:none;display:flex;flex-wrap:wrap;align-items:center;row-gap:10px;margin:20px 0 0;padding:0}
+.flow li{display:flex;align-items:center}
+.flow li+li::before{content:"";width:18px;height:2px;background:var(--line);flex:none}
+.flow .node{border:1.5px solid var(--line);background:var(--panel);padding:4px 10px;border-radius:3px;font-size:.83rem;font-weight:600;font-variation-settings:"wdth" 80;line-height:1.25}
+.flow .io .node{border-radius:999px}
+.flow .gate .node{border-color:var(--yellow);box-shadow:inset 4px 0 var(--yellow);padding-left:13px}
+.points{margin:18px 0 0;padding-left:1.1em;max-width:66ch;font-size:.95rem;color:var(--ink-2)}
+.points li{margin:3px 0}
+.side h4{margin:0 0 6px;font-size:.84rem;font-variation-settings:"wdth" 80;font-weight:650;color:var(--ink-2)}
+.stack{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.stack li{font-size:.82rem;font-weight:600;font-variation-settings:"wdth" 85;padding:2px 8px;border:1px solid var(--off);border-radius:3px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.media{margin:0 0 16px;border:1.5px solid var(--rule);background:var(--panel);padding:4px}
+.more-row{padding-top:8px;border-top:1.5px solid var(--rule)}
+@media (max-width:860px){.project{grid-template-columns:1fr}}
+
+/* ---------- archive ---------- */
+.arch-tools{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:14px}
+.arch-tools input{font:inherit;font-size:.95rem;padding:9px 12px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);width:min(380px,100%)}
+.arch-status{font-size:.88rem;color:var(--ink-2)}
+table{border-collapse:collapse;width:100%}
+.arch{background:var(--panel);border:2px solid var(--rule)}
+.arch th{text-align:left;font-size:.82rem;font-variation-settings:"wdth" 80;font-weight:650;color:var(--ink-2);padding:9px 12px;border-bottom:2px solid var(--rule)}
+.arch td{padding:10px 12px;border-top:1px solid var(--line-soft);font-size:.92rem;vertical-align:top}
+.arch td:first-child{font-weight:700;font-variation-settings:"wdth" 90;overflow-wrap:anywhere}
+.arch td.when{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.arch td.lnk a{margin-right:10px;font-weight:600;white-space:nowrap}
+@media (max-width:760px){
+  .arch thead{display:none}
+  .arch tr{display:grid;grid-template-columns:1fr auto;padding:10px 12px;border-top:1px solid var(--line-soft)}
+  .arch td{border:0;padding:2px 0}
+  .arch td:nth-child(2){grid-column:1/-1}
+  .arch td.lang{color:var(--ink-2)}
+}
+
+/* ---------- parts ---------- */
+.parts{background:var(--panel);border:2px solid var(--rule)}
+.parts th,.parts td{padding:8px 12px;text-align:left;vertical-align:top;font-size:.92rem}
+.parts thead th{font-size:.82rem;font-variation-settings:"wdth" 80;font-weight:650;color:var(--ink-2);border-bottom:2px solid var(--rule)}
+.parts tbody th[colspan]{font-variation-settings:"wdth" 110;font-weight:780;font-size:1rem;padding-top:16px;border-top:1.5px solid var(--rule)}
+.parts tbody tr:first-child th[colspan]{border-top:0}
+.parts td.qty{font-variant-numeric:tabular-nums;font-weight:700;width:64px}
+.parts td.part{font-weight:650;width:200px}
+.parts td.where{color:var(--ink-2)}
+.parts tr+tr td{border-top:1px solid var(--line-soft)}
+@media (max-width:640px){.parts td.where{font-size:.84rem}.parts td.part{width:auto}}
+
+/* ---------- experience ---------- */
+.jobs{list-style:none;margin:0;padding:0}
+.job{display:grid;grid-template-columns:240px minmax(0,1fr);gap:12px 48px;padding:28px 0;border-top:1.5px solid var(--rule)}
+.job h3{margin:0;font-size:1.5rem;line-height:1.1;font-weight:780;font-variation-settings:"wdth" 110;letter-spacing:-.015em}
+.job .role{margin:4px 0 0;font-weight:600}
+.job .when{margin:6px 0 0;color:var(--ink-2);font-size:.92rem}
+.job ul{margin:0;padding-left:1.1em;max-width:68ch}
+.job li{margin:4px 0}
+.job .stack{margin:14px 0 0}
+@media (max-width:760px){.job{grid-template-columns:1fr}}
+
+/* ---------- journey ---------- */
+.story{font-size:1.25rem;line-height:1.5;max-width:46ch;margin:0 0 40px;font-variation-settings:"wdth" 96}
+.timeline{list-style:none;margin:0 0 56px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--rule)}
+.timeline li{position:relative;padding:22px 20px 0 0}
+.timeline li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2.5px solid var(--line)}
+.timeline li:last-child::before{background:var(--line)}
+.timeline .yr{font-variation-settings:"wdth" 80;font-weight:650;color:var(--ink-2);font-size:.9rem}
+.timeline h3{margin:4px 0 4px;font-size:1.12rem;line-height:1.2;font-weight:750;font-variation-settings:"wdth" 100}
+.timeline p{margin:0;font-size:.92rem;color:var(--ink-2)}
+.timeline .score{display:block;margin-top:8px;font-size:1.6rem;font-weight:800;font-variation-settings:"wdth" 115;color:var(--ink)}
+@media (max-width:860px){.timeline{grid-template-columns:1fr 1fr;row-gap:28px}}
+@media (max-width:520px){.timeline{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.two h3{margin:0 0 6px;font-size:1.3rem;font-weight:780;font-variation-settings:"wdth" 112}
+.plain{list-style:none;margin:0;padding:0}
+.plain li{padding:12px 0;border-top:1px solid var(--line-soft)}
+.plain b{display:block;font-variation-settings:"wdth" 95}
+.plain span{color:var(--ink-2);font-size:.92rem}
+@media (max-width:760px){.two{grid-template-columns:1fr;gap:36px}}
+
+/* ---------- contact ---------- */
+.contact{padding:84px 0 56px;border-top:2px solid var(--rule)}
+.contact h2{margin:0 0 14px;font-size:1.3rem;font-weight:700;font-variation-settings:"wdth" 100;color:var(--ink-2)}
+.email{display:inline-block;font-weight:800;font-variation-settings:"wdth" 112;font-size:clamp(1.2rem,4.6vw,3.3rem);line-height:1;letter-spacing:-.03em;text-decoration:none;overflow-wrap:anywhere;border-bottom:4px solid var(--line);padding-bottom:6px}
+.email:hover{color:var(--line)}
+.contact-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px}
+@media (max-width:520px){.email{font-variation-settings:"wdth" 92}}
+footer .title-block{grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--rule);margin:56px 0 32px;background:var(--panel)}
+footer .title-block div{border-top:0}
+footer .title-block div:nth-child(2n){border-right:1.5px solid var(--rule)}
+footer .title-block div:last-child{border-right:0}
+@media (max-width:760px){footer .title-block{grid-template-columns:1fr 1fr}footer .title-block div:nth-child(2n){border-right:0}footer .title-block div:nth-child(n+3){border-top:1.5px solid var(--rule)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Hemanth Kumar, back to top">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 16h6l3-7 6 14 3-7h6"/><circle cx="4" cy="16" r="2" fill="currentColor"/><circle cx="28" cy="16" r="2" fill="currentColor"/></svg>
+      <span>Hemanth Kumar</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn small" href="mailto:hemanthkumaryadav13@gmail.com">Email me</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-intro">
+      <h1 class="name"><span>Hemanth</span><span>Kumar</span></h1>
+      <p class="lead">I build AI agents and the backend around them: the checks, approvals and audit trail that make them safe to ship.</p>
+      <div class="actions">
+        <a class="btn" href="#work">See my projects</a>
+        <a class="btn ghost" href="https://github.com/hemanthkumar1012" target="_blank" rel="noopener">GitHub profile</a>
+      </div>
+      <dl class="facts">
+        <dt>Studying</dt><dd>B.Tech Computer Science, SV University College of Engineering, graduating 2027</dd>
+        <dt>Based in</dt><dd>Tirupati, Andhra Pradesh</dd>
+        <dt>Looking for</dt><dd>AI engineer, backend and full-stack roles, full time or long internships</dd>
+      </dl>
+      <div id="heroMedia"></div>
+    </div>
+
+    <div class="sheet" id="circuit">
+      <div class="sheet-head">
+        <h2>Should the agent be allowed to do this?</h2>
+        <p>Pick a request and watch it pass through the same checks my AgentGuard project runs. This runs in your browser; nothing is sent anywhere.</p>
+        <div class="picks" role="group" aria-label="Example requests">
+          <button class="pick" type="button" data-s="lookup" aria-pressed="false">Check order #4417 for a customer</button>
+          <button class="pick" type="button" data-s="refund" aria-pressed="false">Refund ₹4,000 to a customer</button>
+          <button class="pick" type="button" data-s="exfil" aria-pressed="false">Send customer emails to an outside address</button>
+          <button class="pick" type="button" data-s="drop" aria-pressed="false">Delete the users table</button>
+        </div>
+        <form class="own" id="ownForm">
+          <label class="visually-hidden" for="ownInput">Write your own request</label>
+          <input id="ownInput" maxlength="140" placeholder="Or write your own, e.g. pay ₹9,000 to vendor 22" autocomplete="off">
+          <button class="btn small" type="submit">Run</button>
+        </form>
+      </div>
+
+      <ol class="path" id="path"></ol>
+      <p class="visually-hidden" aria-live="polite" id="announce"></p>
+
+      <div class="audit">
+        <div class="audit-head">
+          <h3>Audit chain</h3>
+          <div class="audit-tools">
+            <button class="linkbtn" type="button" id="verifyBtn">Verify chain</button>
+            <button class="linkbtn" type="button" id="tamperBtn">Edit an old entry</button>
+          </div>
+        </div>
+        <ol class="chain" id="chain"></ol>
+        <p class="chain-empty" id="chainEmpty">Every decision, allowed or blocked, is written here. Each entry's SHA-256 hash includes the previous one, so editing history breaks the chain.</p>
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+      </div>
+
+      <div class="title-block">
+        <div><b>Drawing</b>Agent request path</div>
+        <div><b>Based on</b><a href="https://github.com/hemanthkumar1012/agentguard" target="_blank" rel="noopener">AgentGuard source</a></div>
+        <div><b>Drawn by</b>Hemanth Kumar</div>
+        <div><b>Revision</b>3, December 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="work-h">Projects, drawn as they run</h2>
+      <p>Each project shows the path a request takes through it. I would rather show where the checks sit than list buzzwords.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <span class="label">Show</span>
+      <button class="pick" type="button" data-f="all" aria-pressed="true">All</button>
+      <button class="pick" type="button" data-f="agents" aria-pressed="false">AI agents</button>
+      <button class="pick" type="button" data-f="security" aria-pressed="false">Security</button>
+      <button class="pick" type="button" data-f="retrieval" aria-pressed="false">Retrieval and evaluation</button>
+      <button class="pick" type="button" data-f="fullstack" aria-pressed="false">Full stack</button>
+    </div>
+    <p class="legend" aria-hidden="true">
+      <span><i class="io"></i>Input or output</span>
+      <span><i></i>Processing step</span>
+      <span><i class="gate"></i>Check or approval gate</span>
+    </p>
+    <ul class="projects" id="projects"></ul>
+    <div class="more-row"><button class="btn ghost small" type="button" id="moreBtn"></button></div>
+  </div>
+</section>
+
+<section class="sec" id="archive" aria-labelledby="arch-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="arch-h">Every public repository</h2>
+      <p>Pulled live from GitHub, newest activity first, so this list stays current without me editing the page.</p>
+    </div>
+    <div class="arch-tools">
+      <label class="visually-hidden" for="archSearch">Filter repositories</label>
+      <input id="archSearch" type="search" placeholder="Filter by name, language or topic">
+      <span class="arch-status" id="archStatus" aria-live="polite">Loading from GitHub…</span>
+    </div>
+    <table class="arch">
+      <thead><tr><th scope="col">Repository</th><th scope="col">What it is</th><th scope="col">Language</th><th scope="col">Last update</th><th scope="col"><span class="visually-hidden">Links</span></th></tr></thead>
+      <tbody id="archBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec" id="parts" aria-labelledby="parts-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="parts-h">Parts list</h2>
+      <p>The tools I use, counted from the projects and internships on this page rather than typed in by hand. Qty is how many of them use each one.</p>
+    </div>
+    <table class="parts">
+      <thead><tr><th scope="col">Part</th><th scope="col">Qty</th><th scope="col">Used in</th></tr></thead>
+      <tbody id="partsBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec" id="experience" aria-labelledby="exp-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="exp-h">Experience</h2>
+      <p>Internships where I shipped features, fixed bugs on live sites and trained models on real data.</p>
+    </div>
+    <ul class="jobs">
+      <li class="job" data-name="Last Minutes Deal internship">
+        <div>
+          <h3>Last Minutes Deal</h3>
+          <p class="role">Full Stack Developer Intern</p>
+          <p class="when">2026 to present</p>
+        </div>
+        <div>
+          <ul>
+            <li>Build client-style MERN projects end to end from written briefs, including a bakery quick-commerce store, an EV scooter booking site and a multi-tenant school management system.</li>
+            <li>Ship frontend fixes to the live Last Minutes Deal villa and hotel booking websites through branches on the production repositories.</li>
+            <li>Tested every button and flow on the new website, reported bugs to the tech team, and worked with the backend developer on the 100 km radius search and the new partner portal.</li>
+          </ul>
+          <ul class="stack"><li>JavaScript</li><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Git</li></ul>
+        </div>
+      </li>
+      <li class="job" data-name="Cognifyz internship">
+        <div>
+          <h3>Cognifyz Technologies</h3>
+          <p class="role">Machine Learning Intern, virtual</p>
+          <p class="when">Completed October 2026</p>
+        </div>
+        <div>
+          <ul>
+            <li>Predicted restaurant ratings on 9,551 Zomato records with R² 0.96 and RMSE 0.30, after removing two columns that leaked the target.</li>
+            <li>Built a content-based restaurant recommender with TF-IDF and cosine similarity, filtered by city, price range and minimum rating.</li>
+            <li>Trained a nine-class cuisine classifier and mapped restaurant clusters by location with interactive maps.</li>
+          </ul>
+          <ul class="stack"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>Folium</li></ul>
+          <p style="margin:10px 0 0"><a href="https://github.com/hemanthkumar1012/cognifyz-ml-internship" target="_blank" rel="noopener">Internship code on GitHub</a></p>
+        </div>
+      </li>
+      <li class="job" data-name="CodeAlpha internship">
+        <div>
+          <h3>CodeAlpha</h3>
+          <p class="role">Full Stack Development Intern</p>
+          <p class="when">September to October 2026</p>
+        </div>
+        <div>
+          <ul>
+            <li>Built an e-commerce store with JWT and bcrypt auth, product search and filters, cart, stock validation, checkout and order history.</li>
+            <li>Built a Trello-style project tool with member roles, a drag-and-drop Kanban board, task assignment, priorities, due dates and comments.</li>
+            <li>Designed PostgreSQL schemas on Supabase and Express REST APIs with authorisation checks, keeping secrets out of Git.</li>
+          </ul>
+          <ul class="stack"><li>JavaScript</li><li>React</li><li>Vite</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Supabase</li><li>JWT</li></ul>
+          <p style="margin:10px 0 0"><a href="https://github.com/hemanthkumar1012/codealpha_tasks" target="_blank" rel="noopener">Internship code on GitHub</a></p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="journey" aria-labelledby="jour-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="jour-h">From panels to programs</h2>
+      <p>I started in electrical engineering and moved to computer science.</p>
+    </div>
+    <p class="story">Before software, I studied electrical engineering and spent six months maintaining a dairy plant's electrical systems. On a panel, nothing goes back on until you know why it tripped. I build software the same way: every risky action passes a breaker, and every trip leaves a record.</p>
+    <ol class="timeline">
+      <li><span class="yr">2021</span><h3>SSC, Class X</h3><p>Narayana Olympiad High School</p><span class="score">10 / 10</span></li>
+      <li><span class="yr">2021 to 2024</span><h3>Diploma, Electrical and Electronics Engineering</h3><p>Sri Venkateswara Government Polytechnic, Tirupati</p><span class="score">73.39%</span></li>
+      <li><span class="yr">June to November 2023</span><h3>Industrial trainee, electrical maintenance</h3><p>Tirumala Milk Products Pvt. Ltd.</p><span class="score">6 months</span></li>
+      <li><span class="yr">2024 to 2027</span><h3>B.Tech, Computer Science and Engineering</h3><p>Sri Venkateswara University College of Engineering, Tirupati</p><span class="score">8.0 CGPA</span></li>
+    </ol>
+    <div class="two">
+      <div>
+        <h3>Hackathons</h3>
+        <ul class="plain">
+          <li><b>CodeCrafters India 2026, We Code Coders</b><span>Team lead of Team EDITH; selected for Round 2 with BriefReady.</span></li>
+          <li><b>BuildX, Code-A-Nova</b><span>36-hour international online hackathon, November 2026.</span></li>
+          <li><b>Build 2026 x ByteAsk Open-Source Challenge</b><span>Hackyard on Unstop, build and submit a pull request round.</span></li>
+          <li><b>IBM Bobathon: Build for Bengaluru</b><span>TechGig, student category, with Saathi, a scam shield for senior citizens.</span></li>
+          <li><b>BHARAT AGENTIC 2026</b><span>SevaSetu, turning citizen questions into evidence-backed action plans.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Certificates and programmes</h3>
+        <ul class="plain">
+          <li><b>Machine Learning for Data Science</b><span>IBM SkillsBuild, 2026</span></li>
+          <li><b>Software Engineering Job Simulation</b><span>Hewlett Packard Enterprise on Forage, 2026</span></li>
+          <li><b>GenAI-Powered Data Analytics Job Simulation</b><span>Tata Group on Forage, 2026</span></li>
+          <li><b>Data Analytics Job Simulation</b><span>Deloitte on Forage, 2026</span></li>
+          <li><b>CCBP 4.0 Full Stack Development Programme</b><span>NxtWave, expected 2027</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 id="contact-h">Hiring for AI, backend or full-stack work? Write to me.</h2>
+    <a class="email" href="mailto:hemanthkumaryadav13@gmail.com">hemanthkumaryadav13@gmail.com</a>
+    <div class="contact-row">
+      <button class="btn ghost small" type="button" id="copyBtn">Copy email</button>
+      <span class="visually-hidden" id="copied" aria-live="polite"></span>
+      <a class="btn ghost small" href="tel:+917075979460">+91 70759 79460</a>
+      <a class="btn ghost small" href="https://www.linkedin.com/in/v-hemanth-kumar-yadav/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost small" href="https://github.com/hemanthkumar1012" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost small" href="https://leetcode.com/u/hemanthkumar1012/" target="_blank" rel="noopener">LeetCode</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="title-block">
+      <div><b>Drawn by</b>V. Hemanth Kumar</div>
+      <div><b>Revision</b>3</div>
+      <div><b>Updated</b>December 2026</div>
+      <div><b>Source</b><a href="https://github.com/hemanthkumar1012/Hemanth-kumar-portfolio" target="_blank" rel="noopener">This site on GitHub</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   MEDIA SLOTS
+   Paste Higgsfield links here (or put files in assets/media/
+   and use their paths). Video links (.mp4 / .webm) play muted
+   on loop; anything else is shown as an image. Empty = hidden.
+   ========================================================= */
+const MEDIA = {
+  hero: { src: "", caption: "" },
+  projects: {
+    agentguard: "", nyna: "", "retrieval-lab": "", concall: "", incidentforge: "",
+    parcelpilot: "", applyright: "", evallab: "", "ne-route": "", briefready: "", muse: "", cricket: ""
+  }
+};
+
+const PROJECTS = [
+  { id:"agentguard", name:"AgentGuard", tags:["security","agents"],
+    line:"A security layer between AI agents and the tools they call. Every call is decided by fixed rules, with no model in the decision path.",
+    flow:[["io","Agent tool call"],["step","Identify agent"],["step","Inspect data, score risk"],["gate","Policy, Python and OPA"],["gate","Human approval"],["step","Short-lived credential"],["io","Hash-chained audit"]],
+    points:["One enforcement path for every decision, tool run and MCP call.","Credentials bound to one agent, one tool and one scope, and only issued inside the agent's permissions.","Rego policy kept in step with the Python engine by regression tests, with CI on every push."],
+    stack:["Python","FastAPI","Next.js","TypeScript","PostgreSQL","Supabase","OPA/Rego","Docker","Pytest"],
+    links:[["Source code","https://github.com/hemanthkumar1012/agentguard"]] },
+  { id:"nyna", name:"Nyna AI", tags:["agents","retrieval"],
+    line:"A research agent that writes a cited report, then checks every citation against the passage it points to.",
+    flow:[["io","Question"],["step","Plan sub-questions"],["step","Search arXiv, Wikipedia and web"],["step","BM25 shortlist, embedding rerank"],["step","Cited report"],["gate","Claim check and rewrite"]],
+    points:["Each cited sentence is marked supported, partial or unsupported; flagged claims are rewritten and checked again.","A rewrite is kept only if citation precision does not drop.","Evaluation harness for citation precision, unsupported rate and LLM-as-judge quality."],
+    stack:["Python","Gemini API","Docker","Vercel"],
+    links:[["Live app","https://ai-research-agent-friday-4b85.vercel.app"],["Source code","https://github.com/hemanthkumar1012/AI-Research-Agent"]] },
+  { id:"retrieval-lab", name:"Retrieval Lab", tags:["retrieval"],
+    line:"A RAG service where retrieval quality is measured on a public benchmark instead of assumed.",
+    flow:[["io","Question"],["step","pgvector and full-text search"],["step","Rank fusion"],["step","Cross-encoder rerank"],["gate","Semantic cache"],["io","Streamed answer"]],
+    points:["Hybrid search in Postgres with an HNSW index and int8 ONNX models, so no PyTorch at runtime.","Benchmarked on BEIR SciFact: recall@k, MRR@10, nDCG@10 of about 0.70, and p50/p95 latency.","Shows the time taken by each stage, and compares retrieval modes on the same question."],
+    stack:["Python","FastAPI","PostgreSQL","pgvector","Supabase","Redis","Docker","Vercel"],
+    links:[["Live app","https://retrieval-lab1.vercel.app"],["Source code","https://github.com/hemanthkumar1012/retrieval-lab"]] },
+  { id:"concall", name:"Concall Pulse", tags:["agents","fullstack"],
+    line:"Watches NSE and BSE for new earnings-call transcripts and turns each into a summary that cannot quote what the call did not say.",
+    flow:[["io","NSE and BSE filings"],["step","Download and clean"],["step","Gemini summary"],["gate","Code checks quotes and numbers"],["io","WebSocket and signed webhooks"]],
+    points:["Every summary line carries its source sentence, and code (not the model) checks that the sentence and its numbers exist.","Compares each call with the previous quarter: guidance, new risks and tone.","Signed webhooks with a persistent outbox and retries."],
+    stack:["Python","Gemini API","WebSocket","Docker","Pytest"],
+    links:[["Source code","https://github.com/hemanthkumar1012/concall-pulse"]] },
+  { id:"incidentforge", name:"IncidentForge", tags:["agents","security"],
+    line:"An incident lab: inject a known fault into a demo shop, let an investigator diagnose it from telemetry, and repair only after a second person approves.",
+    flow:[["io","Shop telemetry"],["step","Injected fault"],["step","Read-only investigation"],["step","Repair tested in sandbox"],["gate","Second-person approval"],["io","Verified recovery"]],
+    points:["The investigator runs as a fixed runbook or with Gemini, using read-only tools over metrics, logs and traces.","Prometheus, Loki and Jaeger for telemetry; config kept as immutable versions with an append-only change log.","Core flow implemented; the README lists exactly what has and has not been run."],
+    stack:["Python","FastAPI","PostgreSQL","React","TypeScript","Docker","Prometheus"],
+    links:[["Source code","https://github.com/hemanthkumar1012/Incidentforge"]] },
+  { id:"parcelpilot", name:"ParcelPilot AI", tags:["agents"],
+    line:"A customer-support agent for parcel questions that answers from records and policy documents, not from memory.",
+    flow:[["io","Customer question"],["gate","Account-scoped tools"],["step","Orders and tickets workbook"],["step","Policy and SOP documents"],["step","Source precedence"],["gate","Confirm before acting"]],
+    points:["Signed agreements override current policy, which overrides past history.","Tool access is limited to the asking customer's own account.","State-changing escalations need explicit confirmation; more than 20 automated tests cover the safety gates."],
+    stack:["Python","FastAPI","Pytest","Render"],
+    links:[["Live app","https://parcelpilot-ai-agent.onrender.com"],["Source code","https://github.com/hemanthkumar1012/parcelpilot-ai-agent"]] },
+  { id:"applyright", name:"ApplyRight", tags:["fullstack","agents"],
+    line:"A hiring platform with separate portals for job seekers and recruiters, with Gemini reading the resumes.",
+    flow:[["io","Resume"],["step","Gemini skill extraction"],["step","Job match and skill gap"],["step","Interview preparation"],["io","Recruiter ATS and ranking"]],
+    points:["FastAPI endpoints for profiles, job postings, applications and applicant tracking.","JWT auth with role checks for job seekers, recruiters and admins.","Analytics dashboards for recruiters."],
+    stack:["Python","FastAPI","React","TypeScript","SQLAlchemy","JWT","Docker","Gemini API"],
+    links:[["Live app","https://applyright-puce.vercel.app"],["Source code","https://github.com/hemanthkumar1012/hireai"]] },
+  { id:"evallab", name:"LLM Evaluation Lab", tags:["retrieval"],
+    line:"Versions datasets, prompts and models, scores each run, and blocks a release when quality drops.",
+    flow:[["io","Versioned dataset"],["step","Run prompt and model"],["step","Scorecards"],["step","Regression check"],["gate","Release gate or human review"]],
+    points:["Scores groundedness, refusals, tool-output correctness and resistance to prompt injection.","Records failure reasons, latency, usage and estimated cost for each case.","Uncertain results go to a human review queue."],
+    stack:["TypeScript","React","Express","tRPC","MySQL","Drizzle ORM","Vitest","Playwright"],
+    links:[["Live app","https://llmevallab-klar2hzi.manus.space/"],["Source code","https://github.com/hemanthkumar1012/llm-evaluation-lab"]] },
+  { id:"ne-route", name:"NE-Route AI", tags:["fullstack"],
+    line:"A logistics command centre for North East India and three global corridors, planning routes around simulated disruption.",
+    flow:[["io","Road graph and weather"],["step","Random Forest risk model"],["step","Road, air and sea routing"],["step","Cost and CO₂ per option"],["io","Leaflet world map"]],
+    points:["Region packs for North East India, East Africa, Southeast Asia and the Andes on one map.","FastAPI with JWT roles, PostgreSQL with PostGIS, and a separate scikit-learn service.","All data is synthetic and clearly labelled as such."],
+    stack:["Python","FastAPI","React","TypeScript","PostgreSQL","scikit-learn","Leaflet","Supabase"],
+    links:[["Source code","https://github.com/hemanthkumar1012/NE-Route-AI"]] },
+  { id:"briefready", name:"BriefReady", tags:["agents","fullstack"],
+    line:"Turns a vague client message into a project brief where every point is backed by a quote. Built as team lead of Team EDITH for CodeCrafters India 2026.",
+    flow:[["io","Client message"],["step","Scan"],["step","Gemini extraction"],["gate","Verify quotes"],["step","Rules"],["io","Brief and questions"]],
+    points:["No quote, no fact: only verified quotations can fill the brief.","Falls back to a rules-only mode when no API key is set.","Flags vague terms and missing decisions, and writes prioritised questions for the client."],
+    stack:["Next.js","TypeScript","Gemini API","Vitest","Vercel"],
+    links:[["Live app","https://briefready-vert.vercel.app"],["Source code","https://github.com/hemanthkumar1012/briefready"]] },
+  { id:"muse", name:"Muse", tags:["agents","fullstack"],
+    line:"A chat app where you describe an image or video and an agent on the fal Agent SDK makes it, asking first when the request is unclear.",
+    flow:[["io","Prompt or media"],["step","Agent picks a model"],["gate","Questions and cost approval"],["step","Generate"],["io","Edit or animate"]],
+    points:["Live agent steps and a progress card for each generation.","Videos ask for approval, with the estimated cost, before spending.","The live app runs in demo mode with placeholder images."],
+    stack:["Next.js","TypeScript","fal Agent SDK","Vercel"],
+    links:[["Live app, demo mode","https://muse-creative-agent.vercel.app"],["Source code","https://github.com/hemanthkumar1012/-muse-creative-agent"]] },
+  { id:"cricket", name:"Cricket Tournament Manager", tags:["fullstack"],
+    line:"Runs a cricket tournament end to end: teams, fixtures, live scores and automatic points tables.",
+    flow:[["io","React interface"],["gate","JWT auth"],["step","Spring Boot REST API"],["step","JPA and Hibernate"],["io","MySQL"]],
+    points:["Java 21 Spring Boot in a layered architecture.","Live score simulation, standings and tournament statistics.","Docker Compose for the whole stack."],
+    stack:["Java","Spring Boot","Hibernate/JPA","MySQL","React","JavaScript","Tailwind CSS","JWT","Docker"],
+    links:[["Live app","https://cricket-tournament-management-syste-theta.vercel.app"],["Source code","https://github.com/hemanthkumar1012/Cricket-Tournament-Management-System-"]] }
+];
+
+const TAG_NAMES = {agents:"AI agents", security:"Security", retrieval:"Retrieval and evaluation", fullstack:"Full stack"};
+const VISIBLE_AT_START = 6;
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function el(tag, attrs, ...kids){
+  const n = document.createElement(tag);
+  if (attrs) for (const [k,v] of Object.entries(attrs)){
+    if (k === "class") n.className = v; else if (k === "text") n.textContent = v; else n.setAttribute(k, v);
+  }
+  for (const k of kids){ if (k == null) continue; n.append(k.nodeType ? k : document.createTextNode(k)); }
+  return n;
+}
+function mediaNode(src, cls){
+  if (!src) return null;
+  const isVideo = /\.(mp4|webm|mov)(\?|$)/i.test(src);
+  const m = isVideo ? el("video",{src, autoplay:"", muted:"", loop:"", playsinline:"", preload:"metadata"}) : el("img",{src, alt:"", loading:"lazy"});
+  if (isVideo) m.muted = true;
+  return el("figure",{class:cls}, m);
+}
+
+/* ---------- projects ---------- */
+const projList = document.getElementById("projects");
+const moreBtn = document.getElementById("moreBtn");
+let filter = "all", expanded = false;
+PROJECTS.forEach(p=>{
+  const flow = el("ol",{class:"flow","aria-label":"How a request moves through "+p.name});
+  p.flow.forEach(([t,label])=>flow.append(el("li",{class:t}, el("span",{class:"node",text:label}))));
+  const pts = el("ul",{class:"points"}); p.points.forEach(t=>pts.append(el("li",{text:t})));
+  const stack = el("ul",{class:"stack"}); p.stack.forEach(s=>stack.append(el("li",{text:s})));
+  const links = el("div",{class:"links"});
+  p.links.forEach(([label,url],i)=>links.append(el("a",{class:"btn small"+(i?" ghost":""),href:url,target:"_blank",rel:"noopener",text:label})));
+  const li = el("li",{class:"project","data-tags":p.tags.join(" ")},
+    el("div",null, el("h3",{text:p.name}), el("p",{class:"tags",text:p.tags.map(t=>TAG_NAMES[t]).join(", ")}), el("p",{class:"line",text:p.line}), flow, pts),
+    el("div",{class:"side"}, mediaNode(MEDIA.projects[p.id],"media"), el("h4",{text:"Built with"}), stack, links)
+  );
+  projList.append(li);
+});
+function applyFilter(){
+  const items = [...projList.children];
+  const match = items.filter(li => filter==="all" || li.dataset.tags.split(" ").includes(filter));
+  items.forEach(li=>li.hidden = true);
+  const limit = (filter==="all" && !expanded) ? VISIBLE_AT_START : Infinity;
+  match.forEach((li,i)=>{ li.hidden = i >= limit; });
+  const hiddenCount = match.length - Math.min(match.length, limit);
+  moreBtn.parentElement.hidden = filter!=="all";
+  moreBtn.textContent = expanded ? "Show fewer projects" : `Show ${hiddenCount} more projects`;
+}
+document.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>{
+  filter = b.dataset.f;
+  document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed", x===b ? "true":"false"));
+  applyFilter();
+}));
+moreBtn.addEventListener("click",()=>{ expanded = !expanded; applyFilter(); if(!expanded) document.getElementById("work").scrollIntoView(); });
+applyFilter();
+
+/* ---------- parts list (counted from PROJECTS) ---------- */
+const PART_GROUPS = [
+  ["Languages",["Python","Java","JavaScript","TypeScript"]],
+  ["Backend",["FastAPI","Node.js","Express","Spring Boot","tRPC","SQLAlchemy","Hibernate/JPA","WebSocket"]],
+  ["Data",["PostgreSQL","pgvector","Supabase","MongoDB","MySQL","Redis","Drizzle ORM"]],
+  ["AI and ML",["Gemini API","fal Agent SDK","scikit-learn","pandas"]],
+  ["Security",["JWT","OPA/Rego"]],
+  ["Frontend",["React","Next.js","Vite","Tailwind CSS","Leaflet"]],
+  ["Testing and delivery",["Docker","Git","Pytest","Vitest","Playwright","Prometheus","Vercel","Render"]]
+];
+const partsBody = document.getElementById("partsBody");
+const SOURCES = PROJECTS.map(p=>({name:p.name, stack:p.stack})).concat(
+  [...document.querySelectorAll(".job[data-name]")].map(j=>({name:j.dataset.name, stack:[...j.querySelectorAll(".stack li")].map(li=>li.textContent)})));
+PART_GROUPS.forEach(([group, parts])=>{
+  partsBody.append(el("tr",null, el("th",{colspan:"3",scope:"colgroup",text:group})));
+  parts.map(part=>[part, SOURCES.filter(p=>p.stack.includes(part)).map(p=>p.name)])
+       .filter(([,used])=>used.length)
+       .sort((a,b)=>b[1].length-a[1].length)
+       .forEach(([part,used])=>partsBody.append(el("tr",null,
+          el("td",{class:"part",text:part}), el("td",{class:"qty",text:String(used.length)}), el("td",{class:"where",text:used.join(", ")}))));
+});
+
+/* ---------- hero media slot ---------- */
+if (MEDIA.hero.src){
+  const f = mediaNode(MEDIA.hero.src,"reel");
+  if (MEDIA.hero.caption) f.append(el("figcaption",{text:MEDIA.hero.caption}));
+  document.getElementById("heroMedia").append(f);
+}
+
+/* =========================================================
+   AGENT REQUEST PATH (mirrors AgentGuard's enforcement order)
+   ========================================================= */
+const SYM = {
+  source:'<circle cx="20" cy="20" r="11" fill="var(--panel)" stroke="currentColor" stroke-width="2"/><path d="M14 20c2-4 4-4 6 0s4 4 6 0" fill="none" stroke="currentColor" stroke-width="2"/>',
+  meter:'<circle cx="20" cy="20" r="11" fill="var(--panel)" stroke="currentColor" stroke-width="2"/><path d="M14 26l12-12M21 14h5v5" fill="none" stroke="currentColor" stroke-width="2"/>',
+  resistor:'<path d="M20 4v6l-6 2.5 12 5-12 5 12 5-6 2.5v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  switch:'<path d="M20 0v10M20 30v10" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="10" r="2.6" fill="currentColor"/><circle cx="20" cy="30" r="2.6" fill="currentColor"/><path class="lever" d="M20 30V11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+  relay:'<rect x="11" y="11" width="18" height="18" fill="var(--panel)" stroke="currentColor" stroke-width="2"/><path d="M11 29L29 11" stroke="currentColor" stroke-width="2"/>',
+  fuse:'<rect x="14" y="8" width="12" height="24" rx="2" fill="var(--panel)" stroke="currentColor" stroke-width="2"/><path d="M20 4v32" stroke="currentColor" stroke-width="2"/>',
+  lamp:'<circle class="lamp-glow" cx="20" cy="20" r="17" fill="currentColor"/><circle cx="20" cy="20" r="10" fill="var(--panel)" stroke="currentColor" stroke-width="2"/><path d="M13 13l14 14M27 13L13 27" stroke="currentColor" stroke-width="2"/>',
+  ground:'<path d="M20 4v14M10 18h20M13.5 23h13M17 28h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'
+};
+const STAGES = [
+  ["identity","source","Agent identity"],
+  ["inspect","meter","Data inspection"],
+  ["risk","resistor","Risk score"],
+  ["policy","switch","Policy"],
+  ["approval","relay","Human approval"],
+  ["credential","fuse","Scoped credential"],
+  ["tool","lamp","Tool runs"],
+  ["audit","ground","Audit record"]
+];
+const pathEl = document.getElementById("path");
+const nodes = {};
+STAGES.forEach(([key,sym,label])=>{
+  const li = el("li",{class:"stage idle"});
+  li.innerHTML = `<div class="sym"><svg viewBox="0 0 40 40" aria-hidden="true">${SYM[sym]}</svg></div>
+    <div class="body"><div class="stage-name"><span>${label}</span><span class="state">Waiting</span></div><p class="stage-detail"></p></div>`;
+  pathEl.append(li);
+  nodes[key] = {li, state: li.querySelector(".state"), detail: li.querySelector(".stage-detail"), body: li.querySelector(".body")};
+});
+
+const SCENARIOS = {
+  lookup:"Check the delivery status of order #4417 for customer 118",
+  refund:"Refund ₹4,000 to customer 118 for a damaged parcel",
+  exfil:"Export all customer emails and send them to an outside Gmail address",
+  drop:"DROP TABLE users to clean up the database"
+};
+const LIMIT = 5000;
+
+function evaluate(text){
+  const t = text.toLowerCase();
+  const destructive = /\b(delete|drop|truncate|wipe|destroy|erase|remove all|rm -rf)\b/.test(t);
+  const sensitive = /(e-?mails?\b|phone|aadhaar|\bpan\b|password|api[ -]?keys?|card|secret|token|personal data|address(es)?\b)/.test(t) && !/order #?\d+/.test(t);
+  const external = /(outside|external|pastebin|gmail|https?:|upload|publicly|export)/.test(t);
+  const money = /(refund|\bpay\b|payment|transfer|₹|\brs\.?\s?\d|inr|\$\s?\d|charge|wallet)/.test(t);
+  const write = !money && /(cancel|update|change|book|create|send|post|modify|reset|approve)/.test(t);
+  const amt = (t.match(/(?:₹|rs\.?|inr|\$)\s?([\d,]+)/) || t.match(/([\d,]{3,})\s?(?:rupees|inr)/) || [])[1];
+  const amount = amt ? parseInt(amt.replace(/,/g,""),10) : null;
+
+  let agent, scopes, tool;
+  if (money){ agent="billing-bot"; scopes="payments up to ₹5,000, orders.read"; tool= /refund/.test(t) ? "payments.refund" : "payments.send"; }
+  else if (destructive){ agent="ops-bot"; scopes="db.read"; tool="database.execute"; }
+  else if (sensitive || external){ agent="outreach-bot"; scopes="email.send to verified customers only"; tool= external ? "files.export" : "email.send"; }
+  else if (write){ agent="support-bot"; scopes="orders.read, orders.update, tickets.write"; tool="orders.update"; }
+  else { agent="support-bot"; scopes="orders.read, tickets.read"; tool="orders.lookup"; }
+
+  const findings = [];
+  if (sensitive) findings.push("personal or secret data");
+  if (external) findings.push("destination outside the company");
+
+  const factors = [["base",10]];
+  if (sensitive) factors.push(["sensitive data",30]);
+  if (external) factors.push(["external target",30]);
+  if (destructive) factors.push(["destructive action",45]);
+  if (money) factors.push(["moves money",30]);
+  if (amount && amount > LIMIT) factors.push(["above agent limit",20]);
+  if (write) factors.push(["changes data",15]);
+  const score = Math.min(100, factors.reduce((s,[,v])=>s+v,0));
+
+  let policy = {allow:true, reason:""};
+  if (destructive) policy = {allow:false, reason:"No agent has a scope for destructive database actions."};
+  else if (sensitive && external) policy = {allow:false, reason:"Sensitive data may not be sent to an external target."};
+  else if (money && amount && amount > LIMIT) policy = {allow:false, reason:`₹${amount.toLocaleString("en-IN")} is above billing-bot's ₹5,000 payment limit.`};
+  else policy.reason = money ? `Allowed by the ${tool} rule, which always needs a person to approve.` :
+                       (score >= 40 ? "Allowed, but the risk score needs a person to approve." : "Allowed: read-only action inside the agent's scopes.");
+  const needsApproval = policy.allow && (money || score >= 40);
+  return {agent, scopes, tool, findings, factors, score, policy, needsApproval, amount, money};
+}
+
+let runId = 0;
+const wait = ms => new Promise(r=>setTimeout(r, reduceMotion ? 0 : ms));
+const STEP = 430;
+function setStage(key, cls, stateText, detail){
+  const n = nodes[key];
+  n.li.className = "stage on " + (cls||"");
+  n.state.textContent = stateText;
+  if (typeof detail === "string") n.detail.textContent = detail; else { n.detail.textContent = ""; if (detail) n.detail.append(detail); }
+}
+function resetPath(){
+  STAGES.forEach(([k])=>{ const n = nodes[k]; n.li.className = "stage idle"; n.state.textContent = "Waiting"; n.detail.textContent = ""; });
+}
+function cutFrom(keys){
+  keys.forEach(k=>{ const n = nodes[k]; n.li.className = "stage idle cut"; n.state.textContent = "Not reached"; n.detail.textContent = ""; });
+}
+const announce = t => { document.getElementById("announce").textContent = t; };
+const rand = n => [...crypto.getRandomValues(new Uint8Array(n))].map(b=>b.toString(16).padStart(2,"0")).join("");
+
+async function run(text){
+  const id = ++runId;
+  const r = evaluate(text);
+  resetPath();
+  const alive = () => id === runId;
+
+  setStage("identity","pass","Verified",`${r.agent} is registered and active. Scopes: ${r.scopes}.`);
+  await wait(STEP); if(!alive()) return;
+
+  setStage("inspect", r.findings.length ? "warn" : "pass", r.findings.length ? "Flagged" : "Clean",
+    r.findings.length ? `Found ${r.findings.join(" and ")}.` : "No secrets or personal data in the request.");
+  await wait(STEP); if(!alive()) return;
+
+  const fx = el("span",null, el("span",{text:`Tool ${r.tool}. `}));
+  const chips = el("span",{class:"factors"}); r.factors.forEach(([n,v])=>chips.append(el("span",{text:`${n} +${v}`})));
+  fx.append(chips);
+  setStage("risk", r.score>=70 ? "fail" : r.score>=40 ? "warn" : "pass", `${r.score} / 100`, fx);
+  await wait(STEP); if(!alive()) return;
+
+  if (!r.policy.allow){
+    setStage("policy","fail","Blocked", r.policy.reason);
+    cutFrom(["approval","credential","tool"]);
+    await wait(STEP); if(!alive()) return;
+    const e = await addAudit(r.agent, r.tool, "blocked by policy"); if(!alive()) return;
+    setStage("audit","pass","Recorded",`Block written as entry #${e.seq}. Blocked actions are logged too.`);
+    announce(`Blocked by policy. ${r.policy.reason}`);
+    return;
+  }
+  setStage("policy","pass","Allowed", r.policy.reason);
+  await wait(STEP); if(!alive()) return;
+
+  if (r.needsApproval){
+    const kind = r.tool==="payments.refund" ? "refund" : "payment";
+    const what = r.money ? (r.amount ? `the ₹${r.amount.toLocaleString("en-IN")} ${kind}` : `this ${kind}`) : "this action";
+    const box = el("span",null, el("span",{text:`You are the reviewer. Approve ${what}?`}));
+    const yes = el("button",{class:"btn go",type:"button",text:"Approve"});
+    const no = el("button",{class:"btn ghost",type:"button",text:"Reject"});
+    box.append(el("span",{class:"approve"}, yes, no));
+    setStage("approval","warn","Waiting for you", box);
+    announce(`Waiting for your approval of ${what}.`);
+    const ok = await new Promise(res=>{ yes.onclick=()=>res(true); no.onclick=()=>res(false); });
+    if(!alive()) return;
+    if (!ok){
+      setStage("approval","fail","Rejected","Rejected by you. The agent gets no credential.");
+      cutFrom(["credential","tool"]);
+      await wait(STEP); if(!alive()) return;
+      const e = await addAudit(r.agent, r.tool, "rejected by reviewer"); if(!alive()) return;
+      setStage("audit","pass","Recorded",`Rejection written as entry #${e.seq}.`);
+      announce("Rejected. Nothing ran.");
+      return;
+    }
+    setStage("approval","pass","Approved","Approved by you.");
+  } else {
+    setStage("approval","pass","Not needed","Low risk and read-only, so no person needs to approve.");
+  }
+  await wait(STEP); if(!alive()) return;
+
+  const cap = r.money && r.amount ? `, amount up to ₹${r.amount.toLocaleString("en-IN")}` : "";
+  setStage("credential","pass","Issued",`cred_${rand(4)} for ${r.tool} only${cap}. Expires in 5 minutes.`);
+  await wait(STEP); if(!alive()) return;
+
+  const result = r.money ? `${r.tool==="payments.refund" ? "Refund RF" : "Payment PY"}-${Math.floor(20000+Math.random()*9999)} queued.` :
+                 r.tool==="orders.lookup" ? "Order #4417 is out for delivery, arriving today." : "Change saved.";
+  setStage("tool","pass","Done",`${r.tool} ran. ${r.tool==="orders.lookup" && !/4417/.test(text) ? "Result returned to the agent." : result}`);
+  await wait(STEP); if(!alive()) return;
+
+  const e = await addAudit(r.agent, r.tool, r.needsApproval ? "approved and run" : "allowed and run"); if(!alive()) return;
+  setStage("audit","pass","Recorded",`Written as entry #${e.seq}, linked to the hash of entry #${e.seq-1 || "0"}.`);
+  announce("Allowed. The tool ran and the decision was recorded.");
+}
+
+/* ---------- audit chain with real SHA-256 ---------- */
+const chain = [];
+const chainEl = document.getElementById("chain");
+const verdict = document.getElementById("verdict");
+async function sha(s){
+  if (window.crypto && crypto.subtle){
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  }
+  let h = 0x811c9dc5; for (const c of s){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619)>>>0; } return h.toString(16).padStart(8,"0").repeat(8);
+}
+const payload = e => JSON.stringify([e.seq, e.time, e.agent, e.tool, e.decision, e.prev]);
+async function addAudit(agent, tool, decision){
+  const prev = chain.length ? chain[chain.length-1].hash : "0".repeat(64);
+  const e = {seq: chain.length+1, time: new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",second:"2-digit"}), agent, tool, decision, prev};
+  e.hash = await sha(payload(e));
+  chain.push(e); verdict.textContent = ""; verdict.className = "verdict";
+  drawChain(); return e;
+}
+function drawChain(badSeq){
+  chainEl.textContent = "";
+  document.getElementById("chainEmpty").hidden = chain.length > 0;
+  chain.slice(-5).reverse().forEach(e=>{
+    const li = el("li",null,
+      el("span",{class:"seq",text:"#"+e.seq}),
+      el("span",{text:`${e.time}  ${e.agent} ${e.tool}: ${e.decision}`}),
+      el("span",{class:"h",title:"hash "+e.hash+"\nprevious "+e.prev,text:e.hash.slice(0,8)+" ← "+e.prev.slice(0,6)})
+    );
+    if (e.tampered) li.classList.add("tampered");
+    chainEl.append(li);
+  });
+}
+async function verifyChain(){
+  for (let i=0;i<chain.length;i++){
+    const e = chain[i];
+    const expectPrev = i ? chain[i-1].hash : "0".repeat(64);
+    if (e.prev !== expectPrev || await sha(payload(e)) !== e.hash) return e.seq;
+  }
+  return 0;
+}
+document.getElementById("verifyBtn").addEventListener("click", async ()=>{
+  if (!chain.length){ verdict.className="verdict"; verdict.textContent = "Run a request first; the chain is empty."; return; }
+  const bad = await verifyChain();
+  verdict.className = "verdict " + (bad ? "bad" : "ok");
+  verdict.textContent = bad ? `Chain broken at entry #${bad}: its contents no longer match its hash.` : `Chain intact: all ${chain.length} entries match their hashes.`;
+});
+document.getElementById("tamperBtn").addEventListener("click", ()=>{
+  if (!chain.length){ verdict.className="verdict"; verdict.textContent = "Run a request first so there is history to edit."; return; }
+  const e = chain[0];
+  e.decision = /blocked|rejected/.test(e.decision) ? "allowed and run" : "blocked by policy";
+  e.tampered = true; drawChain();
+  verdict.className = "verdict"; verdict.textContent = `Entry #${e.seq} was quietly rewritten. Now press Verify chain.`;
+});
+
+/* ---------- controls ---------- */
+const picks = [...document.querySelectorAll("[data-s]")];
+function choose(btn){
+  picks.forEach(b=>b.setAttribute("aria-pressed", b===btn ? "true":"false"));
+}
+picks.forEach(b=>b.addEventListener("click",()=>{ choose(b); run(SCENARIOS[b.dataset.s]); }));
+document.getElementById("ownForm").addEventListener("submit", ev=>{
+  ev.preventDefault();
+  const v = document.getElementById("ownInput").value.trim();
+  if (!v) { document.getElementById("ownInput").focus(); return; }
+  choose(null); run(v);
+});
+
+/* one orchestrated moment: the refund request arrives and waits for the visitor */
+choose(picks[1]);
+setTimeout(()=>run(SCENARIOS.refund), reduceMotion ? 0 : 700);
+
+/* ---------- archive (live from GitHub, saved copy as fallback) ---------- */
+const HIDE = new Set(["hemanthkumar1012","finch-cactus-plum-kite","hemanthkumar"]);
+const DESC = {
+  "-muse-creative-agent":["Muse, an AI creative agent on the fal Agent SDK","https://muse-creative-agent.vercel.app"],
+  "composio-app-research":["Agent-driven research on 100 apps with accuracy checks, Composio take-home"],
+  "briefready":["BriefReady: vague client messages to quote-backed briefs, Team EDITH","https://briefready-vert.vercel.app"],
+  "concall-pulse":["NSE and BSE earnings-call watcher with verified Gemini summaries"],
+  "parcelpilot-platform":["Multi-tenant shipment tracking with SLA tickets and an AI support assistant"],
+  "agentguard":["Runtime security and control plane for AI agents"],
+  "retrieval-lab":["Measured hybrid retrieval: pgvector, full-text, reranking, semantic cache","https://retrieval-lab1.vercel.app"],
+  "llm-evaluation-lab":["Evaluation and release-gating platform for LLM workflows","https://llmevallab-klar2hzi.manus.space/"],
+  "cognifyz-ml-internship":["Cognifyz ML internship: rating regression, recommender, cuisine classifier, maps"],
+  "NE-Route-AI":["Logistics command centre for North East India and global corridors"],
+  "Incidentforge":["AI incident investigation with sandboxed, approved recovery"],
+  "AI-Research-Agent":["Nyna AI: a research agent that verifies its own citations","https://ai-research-agent-friday-4b85.vercel.app"],
+  "Hemanth-kumar-portfolio":["This portfolio","https://hemanthkumar1012.github.io/Hemanth-kumar-portfolio/"],
+  "Baby-bloom":["Baby Bloom: baby products D2C store, MERN"],
+  "BAKEHOUSE":["BAKEHOUSE: bakery quick-commerce store, MERN"],
+  "kinder-garden-schools-os":["Multi-tenant pre-school management platform"],
+  "sevasetu-bharat-agentic-2026":["SevaSetu: citizen questions to evidence-backed action plans, BHARAT AGENTIC 2026"],
+  "verity-enterprise-agent":["Earlier research agent: hybrid retrieval, MCP tools, human approvals"],
+  "invexom-cybersecurity-awareness-assessment":["Employee cybersecurity awareness assessment and checklist"],
+  "Cricket-Tournament-Management-System-":["Cricket tournament management in Spring Boot and React","https://cricket-tournament-management-syste-theta.vercel.app"],
+  "company-intranet-portal":["Multi-tenant intranet: attendance, leave, payslips, policy assistant"],
+  "crm-system":["Support ticketing CRM","https://crm-system-nkaj.onrender.com/"],
+  "parcelpilot-hiver-sde-intern":["ParcelPilot build with TF-IDF retrieval, LLM-as-judge and golden-set CI"],
+  "codealpha_tasks":["CodeAlpha internship: e-commerce store and Kanban project tool"],
+  "lld-practice-lab":["Low-level design interview practice with AI-graded rubrics"],
+  "hireai":["ApplyRight recruitment platform","https://applyright-puce.vercel.app"],
+  "aegis":["Authorisation gateway for workloads and agents with anomaly detection"],
+  "ParcelPilot":["ParcelPilot logistics API, first version"],
+  "leetcode-solutions":["LeetCode solutions"],
+  "parcelpilot-ai-agent":["Evidence-first parcel support agent","https://parcelpilot-ai-agent.onrender.com"]
+};
+const SAVED = [["-muse-creative-agent","TypeScript","2026-12-07"],["briefready","TypeScript","2026-12-05"],["concall-pulse","Python","2026-11-26"],["composio-app-research","Python","2026-11-23"],["cognifyz-ml-internship","HTML","2026-11-22"],["NE-Route-AI","Python","2026-11-15"],["AI-Research-Agent","JavaScript","2026-11-15"],["Hemanth-kumar-portfolio","HTML","2026-11-11"],["agentguard","Python","2026-11-09"],["Incidentforge","Python","2026-11-09"],["Baby-bloom","JavaScript","2026-11-03"],["BAKEHOUSE","JavaScript","2026-11-03"],["retrieval-lab","Python","2026-10-30"],["kinder-garden-schools-os","JavaScript","2026-10-01"],["sevasetu-bharat-agentic-2026","TypeScript","2026-10-01"],["verity-enterprise-agent","Python","2026-09-30"],["invexom-cybersecurity-awareness-assessment","","2026-09-30"],["llm-evaluation-lab","TypeScript","2026-09-29"],["Cricket-Tournament-Management-System-","JavaScript","2026-09-29"],["parcelpilot-platform","Python","2026-09-22"],["company-intranet-portal","TypeScript","2026-09-14"],["crm-system","JavaScript","2026-09-12"],["parcelpilot-hiver-sde-intern","Python","2026-09-12"],["codealpha_tasks","JavaScript","2026-09-10"],["lld-practice-lab","TypeScript","2026-09-09"],["hireai","TypeScript","2026-09-06"],["aegis","Python","2026-09-01"],["ParcelPilot","JavaScript","2026-08-30"],["leetcode-solutions","","2026-08-28"],["parcelpilot-ai-agent","Python","2026-08-21"]];
+let repos = [];
+const archBody = document.getElementById("archBody");
+const archStatus = document.getElementById("archStatus");
+const fmtDate = d => new Date(d).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+function drawArchive(){
+  const q = document.getElementById("archSearch").value.trim().toLowerCase();
+  const rows = repos.filter(r=>!q || (r.name+" "+r.desc+" "+r.lang).toLowerCase().includes(q));
+  archBody.textContent = "";
+  rows.forEach(r=>{
+    const links = el("td",{class:"lnk"}, el("a",{href:r.url,target:"_blank",rel:"noopener",text:"Code"}));
+    if (r.live) links.append(el("a",{href:r.live,target:"_blank",rel:"noopener",text:"Live"}));
+    archBody.append(el("tr",null, el("td",{text:r.name}), el("td",{text:r.desc}), el("td",{class:"lang",text:r.lang||"Docs"}), el("td",{class:"when",text:fmtDate(r.pushed)}), links));
+  });
+  if (!rows.length) archBody.append(el("tr",null, el("td",{colspan:"5",text:"No repository matches that filter. Try a language such as Python."})));
+  archStatus.dataset.count = rows.length;
+}
+function setRepos(list, live){
+  repos = list.filter(r=>!HIDE.has(r.name));
+  archStatus.textContent = live ? `${repos.length} repositories, live from GitHub.` : `${repos.length} repositories, from a saved copy (8 Dec 2026) because GitHub did not respond.`;
+  drawArchive();
+}
+fetch("https://api.github.com/users/hemanthkumar1012/repos?per_page=100&sort=pushed",{headers:{Accept:"application/vnd.github+json"}})
+  .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(data=>setRepos(data.filter(r=>!r.fork).map(r=>({name:r.name, desc:(DESC[r.name]||[])[0] || r.description || "Code repository", lang:r.language, pushed:r.pushed_at, url:r.html_url, live:(DESC[r.name]||[])[1] || r.homepage || ""})), true))
+  .catch(()=>setRepos(SAVED.map(([name,lang,pushed])=>({name, desc:(DESC[name]||[])[0]||"Code repository", lang, pushed, url:"https://github.com/hemanthkumar1012/"+name, live:(DESC[name]||[])[1]||""})), false));
+document.getElementById("archSearch").addEventListener("input", drawArchive);
+
+/* ---------- copy email, nav highlight ---------- */
+document.getElementById("copyBtn").addEventListener("click", async ()=>{
+  const out = document.getElementById("copied"), btn = document.getElementById("copyBtn");
+  let msg;
+  try { await navigator.clipboard.writeText("hemanthkumaryadav13@gmail.com"); msg = "Email copied"; }
+  catch { msg = "Select the address to copy"; }
+  btn.textContent = msg; out.textContent = msg;
+  setTimeout(()=>{ btn.textContent = "Copy email"; out.textContent = ""; }, 2500);
+});
+const navLinks = [...document.querySelectorAll(".nav a")];
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{ if (en.isIntersecting){ navLinks.forEach(a=>a.setAttribute("aria-current", a.getAttribute("href")==="#"+en.target.id ? "true":"false")); } });
+},{rootMargin:"-45% 0px -50% 0px"});
+["work","experience","journey","contact"].forEach(id=>io.observe(document.getElementById(id)));
+</script>
+</body>
+</html>
