@@ -79,8 +79,8 @@ img,video{max-width:100%;display:block}
 /* ---------- hero ---------- */
 .hero{padding:56px 0 72px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:48px;align-items:start}
-.hero-intro{position:sticky;top:96px}
-.name{margin:0;font-weight:820;font-variation-settings:"wdth" 125;font-size:clamp(3.4rem,7.4vw,6.9rem);line-height:.86;letter-spacing:-.035em}
+.hero-intro{position:sticky;top:96px;container-type:inline-size}
+.name{margin:0;font-weight:820;font-variation-settings:"wdth" 125;font-size:clamp(2.4rem,7.4vw,6.9rem);font-size:min(16.5cqi,6.9rem);line-height:.86;letter-spacing:-.035em}
 .name span{display:block}
 .lead{font-size:1.32rem;line-height:1.45;max-width:30ch;margin:28px 0 26px;font-variation-settings:"wdth" 96}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
@@ -89,7 +89,7 @@ img,video{max-width:100%;display:block}
 .facts dd{margin:0}
 .reel{margin-top:28px;border:2px solid var(--rule);background:var(--panel);padding:6px;max-width:460px}
 .reel figcaption{font-size:.8rem;color:var(--ink-2);padding:6px 4px 2px;font-variation-settings:"wdth" 80}
-@media (max-width:980px){.hero .wrap{grid-template-columns:1fr}.hero-intro{position:static}}
+@media (max-width:980px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero-intro{position:static}}
 
 /* ---------- circuit panel ---------- */
 .sheet{background:var(--panel);border:2px solid var(--rule);outline:1px solid var(--rule);outline-offset:4px;margin:5px}
@@ -235,14 +235,14 @@ table{border-collapse:collapse;width:100%}
 
 /* ---------- experience ---------- */
 .jobs{list-style:none;margin:0;padding:0}
-.job{display:grid;grid-template-columns:240px minmax(0,1fr);gap:12px 48px;padding:28px 0;border-top:1.5px solid var(--rule)}
-.job h3{margin:0;font-size:1.5rem;line-height:1.1;font-weight:780;font-variation-settings:"wdth" 110;letter-spacing:-.015em}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:12px 48px;padding:28px 0;border-top:1.5px solid var(--rule)}
+.job h3{margin:0;font-size:1.5rem;overflow-wrap:break-word;hyphens:auto;line-height:1.1;font-weight:780;font-variation-settings:"wdth" 110;letter-spacing:-.015em}
 .job .role{margin:4px 0 0;font-weight:600}
 .job .when{margin:6px 0 0;color:var(--ink-2);font-size:.92rem}
 .job ul{margin:0;padding-left:1.1em;max-width:68ch}
 .job li{margin:4px 0}
 .job .stack{margin:14px 0 0}
-@media (max-width:760px){.job{grid-template-columns:1fr}}
+@media (max-width:760px){.job{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- journey ---------- */
 .story{font-size:1.25rem;line-height:1.5;max-width:46ch;margin:0 0 40px;font-variation-settings:"wdth" 96}
