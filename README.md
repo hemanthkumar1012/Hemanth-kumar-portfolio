@@ -40,7 +40,7 @@ const MEDIA = {
 
 Open `portfolio-v3.html` in a browser. The archive falls back to the saved copy when opened from `file://`, because GitHub's API needs a web origin.
 
-The previous design is kept as `portfolio-v2.html`.
+`portfolio-v2.html` now redirects to `portfolio-v3.html`, so old links on resumes and profiles open the new design. The previous design is kept as `portfolio-v2-old.html`.
 
 ---
 
