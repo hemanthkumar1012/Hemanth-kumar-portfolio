@@ -228,6 +228,16 @@ section{scroll-margin-top:70px}
 .plain span{color:var(--ink-2);font-size:.92rem}
 @media (max-width:760px){.two{grid-template-columns:1fr;gap:36px}}
 
+/* ---------- phones: fields that do not zoom, controls big enough to tap ---------- */
+@media (max-width:760px){
+  .own input{font-size:16px;min-height:44px}
+  .pick,.btn,.btn.small,.approve .btn{min-height:42px}
+  .linkbtn{min-height:36px}
+  .more a,.job a{display:inline-block;padding:8px 0}
+  .stage-detail,.chain{font-size:.92rem}
+  .state,.factors span{font-size:.8rem}
+}
+
 /* ---------- contact ---------- */
 .contact{padding:96px 0 56px;border-top:1px solid var(--hair)}
 .contact h2{margin:0 0 14px;font-size:1.3rem;font-weight:700;font-variation-settings:"wdth" 100;color:var(--ink-2)}
