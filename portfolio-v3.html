@@ -420,26 +420,27 @@ footer .title-block div:last-child{border-right:0}
       <p>Internships where I shipped features, fixed bugs on live sites and trained models on real data.</p>
     </div>
     <ul class="jobs">
-      <li class="job" data-name="Last Minutes Deal internship">
+      <li class="job" data-name="Twwios internship">
         <div>
-          <h3>Last Minutes Deal</h3>
-          <p class="role">Full Stack Developer Intern</p>
-          <p class="when">2026 to present</p>
+          <h3>Twwios Technologies Private Limited</h3>
+          <p class="role">Backend Developer Intern</p>
+          <p class="when">September to December 2026</p>
         </div>
         <div>
           <ul>
-            <li>Build client-style MERN projects end to end from written briefs, including a bakery quick-commerce store, an EV scooter booking site and a multi-tenant school management system.</li>
-            <li>Ship frontend fixes to the live Last Minutes Deal villa and hotel booking websites through branches on the production repositories.</li>
-            <li>Tested every button and flow on the new website, reported bugs to the tech team, and worked with the backend developer on the 100 km radius search and the new partner portal.</li>
+            <li>Built client-style MERN projects end to end from written briefs, including a bakery quick-commerce store, an EV scooter booking site and a multi-tenant school management system.</li>
+            <li>Shipped fixes to the live Last Minutes Deal villa and hotel booking websites through branches on the production repositories.</li>
+            <li>Tested every button and flow on the new website, reported bugs to the tech team, and helped with the 100 km radius search and the new partner portal.</li>
           </ul>
           <ul class="stack"><li>JavaScript</li><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Git</li></ul>
+          <p style="margin:10px 0 0"><a href="https://drive.google.com/file/d/1Z77qd_g3DSnwiCB6Nb9YbxP5zfv0BF_6/view?usp=sharing" target="_blank" rel="noopener">Internship certificate</a></p>
         </div>
       </li>
       <li class="job" data-name="Cognifyz internship">
         <div>
           <h3>Cognifyz Technologies</h3>
           <p class="role">Machine Learning Intern, virtual</p>
-          <p class="when">Completed October 2026</p>
+          <p class="when">August to September 2026</p>
         </div>
         <div>
           <ul>
@@ -546,12 +547,32 @@ footer .title-block div:last-child{border-right:0}
 const MEDIA = {
   hero: { src: "", caption: "" },
   projects: {
-    agentguard: "", nyna: "", "retrieval-lab": "", concall: "", incidentforge: "",
-    parcelpilot: "", applyright: "", evallab: "", "ne-route": "", briefready: "", muse: "", cricket: ""
+    "llm-gateway": "assets/media/llm-gateway.webp", "retrieval-lab": "assets/media/retrieval-lab.webp",
+    ledgercrew: "assets/media/ledgercrew.webp", agentguard: "assets/media/agentguard.webp",
+    nyna: "assets/media/nyna.webp", concall: "assets/media/concall-pulse.webp",
+    incidentforge: "", parcelpilot: "", applyright: "", evallab: "", "ne-route": "", briefready: "", muse: "", cricket: ""
   }
 };
 
 const PROJECTS = [
+  { id:"llm-gateway", name:"LLM Gateway", tags:["fullstack","agents"],
+    line:"One address for every AI model. When a provider fails or is slow, the next one answers.",
+    flow:[["io","App request"],["gate","Budget and rate limit"],["step","Hide personal data"],["step","First provider"],["step","Backup provider"],["io","Answer"]],
+    points:["Answered 100% of requests in a simulated outage, against 0.2% with one provider and no backup.","Adds about 3.8 ms to a typical request; 122 tests run against a real Redis.","Each team has its own keys, budget and limits, in a console built with React."],
+    stack:["Python","FastAPI","Redis","LangGraph","React","OpenTelemetry","Prometheus","Docker"],
+    links:[["Live app","https://llm-gateway-lac.vercel.app"],["Source code","https://github.com/hemanthkumar1012/LLM-Gateway"]] },
+  { id:"retrieval-lab", name:"Retrieval Lab", tags:["retrieval"],
+    line:"Ask questions over your own documents and get answers that cite the page. Every retrieval choice is measured.",
+    flow:[["io","Question"],["step","pgvector and BM25 search"],["step","Rank fusion"],["step","Cross-encoder rerank"],["gate","Refuse if not in the documents"],["io","Cited answer"]],
+    points:["Replaced Postgres ranking with BM25 in SQL: keyword nDCG@10 went from 0.42 to 0.69 on 300 BEIR SciFact queries.","The same change cut median keyword search time from 54 ms to 6 ms.","Refused all 16 unanswerable questions in a 48-question test."],
+    stack:["Python","FastAPI","PostgreSQL","pgvector","ONNX Runtime","Supabase","Redis","Docker","Vercel"],
+    links:[["Live app","https://retrieval-lab1.vercel.app"],["Source code","https://github.com/hemanthkumar1012/retrieval-lab"]] },
+  { id:"ledgercrew", name:"LedgerCrew", tags:["agents","fullstack"],
+    line:"A multi-agent workflow that checks supplier invoices before they are paid and sends doubtful ones to a person.",
+    flow:[["io","Invoice"],["step","Reader agent"],["step","Matcher and risk agents"],["gate","Rules in plain code"],["gate","Person decides"],["io","Saved decision"]],
+    points:["Agents read and match; no agent can approve an invoice.","Agents look things up through MCP servers and have no tool that changes data.","Work continues from the last saved step if a worker is killed. The live app uses a scripted model."],
+    stack:["Python","LangGraph","LangChain","MCP","PostgreSQL","pgvector","Celery","Redis","React","Docker"],
+    links:[["Live app","https://ledgercrew.vercel.app"],["Source code","https://github.com/hemanthkumar1012/LedgerCrew"]] },
   { id:"agentguard", name:"AgentGuard", tags:["security","agents"],
     line:"A security layer between AI agents and the tools they call. Every call is decided by fixed rules, with no model in the decision path.",
     flow:[["io","Agent tool call"],["step","Identify agent"],["step","Inspect data, score risk"],["gate","Policy, Python and OPA"],["gate","Human approval"],["step","Short-lived credential"],["io","Hash-chained audit"]],
@@ -563,13 +584,7 @@ const PROJECTS = [
     flow:[["io","Question"],["step","Plan sub-questions"],["step","Search arXiv, Wikipedia and web"],["step","BM25 shortlist, embedding rerank"],["step","Cited report"],["gate","Claim check and rewrite"]],
     points:["Each cited sentence is marked supported, partial or unsupported; flagged claims are rewritten and checked again.","A rewrite is kept only if citation precision does not drop.","Evaluation harness for citation precision, unsupported rate and LLM-as-judge quality."],
     stack:["Python","Gemini API","Docker","Vercel"],
-    links:[["Live app","https://ai-research-agent-friday-4b85.vercel.app"],["Source code","https://github.com/hemanthkumar1012/AI-Research-Agent"]] },
-  { id:"retrieval-lab", name:"Retrieval Lab", tags:["retrieval"],
-    line:"A RAG service where retrieval quality is measured on a public benchmark instead of assumed.",
-    flow:[["io","Question"],["step","pgvector and full-text search"],["step","Rank fusion"],["step","Cross-encoder rerank"],["gate","Semantic cache"],["io","Streamed answer"]],
-    points:["Hybrid search in Postgres with an HNSW index and int8 ONNX models, so no PyTorch at runtime.","Benchmarked on BEIR SciFact: recall@k, MRR@10, nDCG@10 of about 0.70, and p50/p95 latency.","Shows the time taken by each stage, and compares retrieval modes on the same question."],
-    stack:["Python","FastAPI","PostgreSQL","pgvector","Supabase","Redis","Docker","Vercel"],
-    links:[["Live app","https://retrieval-lab1.vercel.app"],["Source code","https://github.com/hemanthkumar1012/retrieval-lab"]] },
+    links:[["Source code","https://github.com/hemanthkumar1012/AI-Research-Agent"]] },
   { id:"concall", name:"Concall Pulse", tags:["agents","fullstack"],
     line:"Watches NSE and BSE for new earnings-call transcripts and turns each into a summary that cannot quote what the call did not say.",
     flow:[["io","NSE and BSE filings"],["step","Download and clean"],["step","Gemini summary"],["gate","Code checks quotes and numbers"],["io","WebSocket and signed webhooks"]],
@@ -641,7 +656,7 @@ function el(tag, attrs, ...kids){
 function mediaNode(src, cls){
   if (!src) return null;
   const isVideo = /\.(mp4|webm|mov)(\?|$)/i.test(src);
-  const m = isVideo ? el("video",{src, autoplay:"", muted:"", loop:"", playsinline:"", preload:"metadata"}) : el("img",{src, alt:"", loading:"lazy"});
+  const m = isVideo ? el("video",{src, autoplay:"", muted:"", loop:"", playsinline:"", preload:"metadata"}) : el("img",{src, alt:"Screenshot of the project", loading:"lazy"});
   if (isVideo) m.muted = true;
   return el("figure",{class:cls}, m);
 }
@@ -684,12 +699,12 @@ applyFilter();
 /* ---------- parts list (counted from PROJECTS) ---------- */
 const PART_GROUPS = [
   ["Languages",["Python","Java","JavaScript","TypeScript"]],
-  ["Backend",["FastAPI","Node.js","Express","Spring Boot","tRPC","SQLAlchemy","Hibernate/JPA","WebSocket"]],
+  ["Backend",["FastAPI","Node.js","Express","Spring Boot","Celery","tRPC","SQLAlchemy","Hibernate/JPA","WebSocket"]],
   ["Data",["PostgreSQL","pgvector","Supabase","MongoDB","MySQL","Redis","Drizzle ORM"]],
-  ["AI and ML",["Gemini API","fal Agent SDK","scikit-learn","pandas"]],
+  ["AI and ML",["Gemini API","LangGraph","LangChain","MCP","ONNX Runtime","fal Agent SDK","scikit-learn","pandas"]],
   ["Security",["JWT","OPA/Rego"]],
   ["Frontend",["React","Next.js","Vite","Tailwind CSS","Leaflet"]],
-  ["Testing and delivery",["Docker","Git","Pytest","Vitest","Playwright","Prometheus","Vercel","Render"]]
+  ["Testing and delivery",["Docker","Git","Pytest","Vitest","Playwright","Prometheus","OpenTelemetry","Vercel","Render"]]
 ];
 const partsBody = document.getElementById("partsBody");
 const SOURCES = PROJECTS.map(p=>({name:p.name, stack:p.stack})).concat(
@@ -954,6 +969,8 @@ setTimeout(()=>run(SCENARIOS.refund), reduceMotion ? 0 : 700);
 /* ---------- archive (live from GitHub, saved copy as fallback) ---------- */
 const HIDE = new Set(["hemanthkumar1012","finch-cactus-plum-kite","hemanthkumar"]);
 const DESC = {
+  "LLM-Gateway":["One address for every LLM call, with automatic fallback","https://llm-gateway-lac.vercel.app"],
+  "LedgerCrew":["Multi-agent workflow that checks supplier invoices","https://ledgercrew.vercel.app"],
   "-muse-creative-agent":["Muse, an AI creative agent on the fal Agent SDK","https://muse-creative-agent.vercel.app"],
   "composio-app-research":["Agent-driven research on 100 apps with accuracy checks, Composio take-home"],
   "briefready":["BriefReady: vague client messages to quote-backed briefs, Team EDITH","https://briefready-vert.vercel.app"],
@@ -965,7 +982,7 @@ const DESC = {
   "cognifyz-ml-internship":["Cognifyz ML internship: rating regression, recommender, cuisine classifier, maps"],
   "NE-Route-AI":["Logistics command centre for North East India and global corridors"],
   "Incidentforge":["AI incident investigation with sandboxed, approved recovery"],
-  "AI-Research-Agent":["Nyna AI: a research agent that verifies its own citations","https://ai-research-agent-friday-4b85.vercel.app"],
+  "AI-Research-Agent":["Nyna AI: a research agent that verifies its own citations"],
   "Hemanth-kumar-portfolio":["This portfolio","https://hemanthkumar1012.github.io/Hemanth-kumar-portfolio/"],
   "Baby-bloom":["Baby Bloom: baby products D2C store, MERN"],
   "BAKEHOUSE":["BAKEHOUSE: bakery quick-commerce store, MERN"],
