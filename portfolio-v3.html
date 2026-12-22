@@ -25,7 +25,7 @@
   --red:#C8203A; --red-soft:#FBE3E7;
   --yellow:#E3A400; --yellow-soft:#FFF3CF;
   --green:#14804A; --green-soft:#DDF3E6;
-  --off:#A9B4C8; --on-line:#FFFFFF;
+  --off:#A9B4C8; --on-line:#FFFFFF; --hair:#D3DBE8;
   --sans:"Archivo", "Arial Narrow", system-ui, sans-serif;
   --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
   --wrap:1180px;
@@ -38,7 +38,7 @@
     --red:#FF7487; --red-soft:#4A1F4F;
     --yellow:#FFCB45; --yellow-soft:#4A4430;
     --green:#5BDB96; --green-soft:#17504A;
-    --off:#5A72AE; --on-line:#0C2360;
+    --off:#5A72AE; --on-line:#0C2360; --hair:#2B4A96;
   }
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -48,8 +48,6 @@ body{
   margin:0; color:var(--ink); font-family:var(--sans); font-size:17px; line-height:1.6;
   font-variation-settings:"wdth" 100;
   background-color:var(--paper);
-  background-image:radial-gradient(var(--dot) 1px, transparent 1.3px);
-  background-size:22px 22px;
 }
 a{color:inherit}
 img,video{max-width:100%;display:block}
@@ -61,7 +59,7 @@ img,video{max-width:100%;display:block}
 .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- header ---------- */
-.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--rule)}
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--hair)}
 .top .wrap{display:flex;align-items:center;gap:28px;height:60px}
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-variation-settings:"wdth" 120;letter-spacing:-.01em}
 .mark svg{width:30px;height:30px;color:var(--line)}
@@ -87,18 +85,18 @@ img,video{max-width:100%;display:block}
 .facts{margin:36px 0 0;display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;font-size:.95rem;max-width:460px}
 .facts dt{font-variation-settings:"wdth" 75;font-weight:650;color:var(--ink-2)}
 .facts dd{margin:0}
-.reel{margin-top:28px;border:2px solid var(--rule);background:var(--panel);padding:6px;max-width:460px}
+.reel{margin-top:28px;border:1px solid var(--hair);background:var(--panel);padding:6px;max-width:460px}
 .reel figcaption{font-size:.8rem;color:var(--ink-2);padding:6px 4px 2px;font-variation-settings:"wdth" 80}
 @media (max-width:980px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero-intro{position:static}}
 
 /* ---------- circuit panel ---------- */
-.sheet{background:var(--panel);border:2px solid var(--rule);outline:1px solid var(--rule);outline-offset:4px;margin:5px}
+.sheet{background:var(--panel);border:1px solid var(--hair);border-radius:14px;overflow:hidden}
 .sheet-head{padding:18px 20px 14px;border-bottom:1.5px solid var(--line-soft)}
 .sheet-head h2{margin:0 0 4px;font-size:1.18rem;font-variation-settings:"wdth" 108;font-weight:750;letter-spacing:-.01em}
 .sheet-head p{margin:0;color:var(--ink-2);font-size:.92rem;line-height:1.45}
 .picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .pick{font:inherit;font-size:.86rem;font-weight:600;font-variation-settings:"wdth" 85;border:1.5px solid var(--line);background:transparent;color:var(--ink);
-  padding:6px 11px;border-radius:4px;cursor:pointer;text-align:left;line-height:1.25}
+  padding:6px 11px;border-radius:6px;cursor:pointer;text-align:left;line-height:1.25}
 .pick:hover{background:var(--line-soft)}
 .pick[aria-pressed="true"]{background:var(--line);color:var(--on-line)}
 .own{display:flex;gap:8px;margin-top:10px}
@@ -157,85 +155,51 @@ img,video{max-width:100%;display:block}
 .chain-empty{color:var(--ink-2);font-size:.85rem;margin:8px 0 0}
 .verdict{margin:8px 0 0;font-size:.85rem;font-weight:600}
 .verdict.ok{color:var(--green)} .verdict.bad{color:var(--red)}
-.title-block{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--rule);font-size:.76rem;font-variation-settings:"wdth" 80}
-.title-block div{padding:6px 10px;border-right:1.5px solid var(--rule);border-top:1.5px solid var(--rule)}
-.title-block div:nth-child(-n+2){border-top:0}
-.title-block div:nth-child(2n){border-right:0}
-.title-block b{display:block;font-weight:600;color:var(--ink-2)}
-.title-block a{font-weight:600}
 
 /* ---------- sections ---------- */
 section{scroll-margin-top:70px}
-.sec{padding:84px 0;border-top:2px solid var(--rule)}
+.sec{padding:96px 0;border-top:1px solid var(--hair)}
 .sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:40px}
 .sec-head h2{margin:0;font-weight:800;font-variation-settings:"wdth" 118;font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:.95;letter-spacing:-.03em}
 .sec-head p{margin:0;max-width:52ch;color:var(--ink-2)}
 @media (max-width:760px){.sec-head{grid-template-columns:1fr}.sec{padding:64px 0}}
 
 /* ---------- projects ---------- */
-.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
-.filters .label{font-variation-settings:"wdth" 80;font-weight:600;color:var(--ink-2);margin-right:4px}
-.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:.84rem;color:var(--ink-2);margin:0 0 18px}
-.legend span{display:inline-flex;align-items:center;gap:7px}
-.legend i{display:inline-block;width:22px;height:14px;border:1.5px solid var(--line);border-radius:2px;background:var(--panel)}
-.legend i.io{border-radius:999px}
-.legend i.gate{border-color:var(--yellow);box-shadow:inset 4px 0 var(--yellow)}
-.projects{list-style:none;margin:0;padding:0}
-.project{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:20px 48px;padding:30px 0 34px;border-top:1.5px solid var(--rule)}
-.project[hidden]{display:none}
-.project h3{margin:0;font-size:clamp(1.6rem,2.8vw,2.1rem);line-height:1;font-weight:780;font-variation-settings:"wdth" 112;letter-spacing:-.02em}
-.project .tags{margin:8px 0 0;font-size:.84rem;color:var(--ink-2);font-variation-settings:"wdth" 80;font-weight:600}
-.project .line{margin:12px 0 0;max-width:62ch;font-size:1.05rem}
-.flow{list-style:none;display:flex;flex-wrap:wrap;align-items:center;row-gap:10px;margin:20px 0 0;padding:0}
-.flow li{display:flex;align-items:center}
-.flow li+li::before{content:"";width:18px;height:2px;background:var(--line);flex:none}
-.flow .node{border:1.5px solid var(--line);background:var(--panel);padding:4px 10px;border-radius:3px;font-size:.83rem;font-weight:600;font-variation-settings:"wdth" 80;line-height:1.25}
-.flow .io .node{border-radius:999px}
-.flow .gate .node{border-color:var(--yellow);box-shadow:inset 4px 0 var(--yellow);padding-left:13px}
-.points{margin:18px 0 0;padding-left:1.1em;max-width:66ch;font-size:.95rem;color:var(--ink-2)}
-.points li{margin:3px 0}
-.side h4{margin:0 0 6px;font-size:.84rem;font-variation-settings:"wdth" 80;font-weight:650;color:var(--ink-2)}
+.projects{list-style:none;margin:0;padding:0;display:grid;gap:72px}
+.project{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 52px;align-items:center}
+.shot{margin:0;overflow:hidden;border-radius:14px;padding:34px 0 0 34px;aspect-ratio:16/10;display:block}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:0 0;border-radius:8px 0 0 0;transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-origin:0 0}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.shot:hover img{transform:scale(1.035)}}
+.project h3{margin:0;font-size:clamp(1.8rem,3.2vw,2.6rem);line-height:1;font-weight:800;font-variation-settings:"wdth" 114;letter-spacing:-.025em}
+.project .line{margin:12px 0 0;font-size:1.08rem;line-height:1.5}
+.result{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin:22px 0 0}
+.result b{font-size:2.5rem;line-height:1;font-weight:820;font-variation-settings:"wdth" 112;letter-spacing:-.03em;color:var(--line);white-space:nowrap}
+.result span{font-weight:600;line-height:1.35;font-size:1rem}
+.project .point{margin:18px 0 0;color:var(--ink-2)}
+.project .built{margin:14px 0 0;color:var(--ink-2);font-size:.95rem}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (min-width:861px){.project:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.project:nth-child(even) .shot{order:2}}
+@media (max-width:860px){.projects{gap:56px}.project{grid-template-columns:minmax(0,1fr)}.shot{padding:22px 0 0 22px}}
+.more-h{margin:88px 0 8px;font-size:1.5rem;font-weight:780;font-variation-settings:"wdth" 110;letter-spacing:-.015em}
+.more{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 52px}
+.more li{padding:18px 0;border-top:1px solid var(--hair)}
+.more b{font-size:1.08rem}
+.more p{margin:3px 0 8px;color:var(--ink-2);font-size:.95rem;line-height:1.5}
+.more a{font-weight:650;font-size:.93rem;margin-right:16px;text-underline-offset:3px}
+@media (max-width:760px){.more{grid-template-columns:1fr}}
 .stack{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.stack li{font-size:.82rem;font-weight:600;font-variation-settings:"wdth" 85;padding:2px 8px;border:1px solid var(--off);border-radius:3px}
-.links{display:flex;flex-wrap:wrap;gap:8px}
-.media{margin:0 0 16px;border:1.5px solid var(--rule);background:var(--panel);padding:4px}
-.more-row{padding-top:8px;border-top:1.5px solid var(--rule)}
-@media (max-width:860px){.project{grid-template-columns:1fr}}
+.stack li{font-size:.86rem;font-weight:600;font-variation-settings:"wdth" 88;padding:3px 9px;border:1px solid var(--hair);border-radius:5px;background:var(--panel)}
 
-/* ---------- archive ---------- */
-.arch-tools{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:14px}
-.arch-tools input{font:inherit;font-size:.95rem;padding:9px 12px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);width:min(380px,100%)}
-.arch-status{font-size:.88rem;color:var(--ink-2)}
-table{border-collapse:collapse;width:100%}
-.arch{background:var(--panel);border:2px solid var(--rule)}
-.arch th{text-align:left;font-size:.82rem;font-variation-settings:"wdth" 80;font-weight:650;color:var(--ink-2);padding:9px 12px;border-bottom:2px solid var(--rule)}
-.arch td{padding:10px 12px;border-top:1px solid var(--line-soft);font-size:.92rem;vertical-align:top}
-.arch td:first-child{font-weight:700;font-variation-settings:"wdth" 90;overflow-wrap:anywhere}
-.arch td.when{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink-2)}
-.arch td.lnk a{margin-right:10px;font-weight:600;white-space:nowrap}
-@media (max-width:760px){
-  .arch thead{display:none}
-  .arch tr{display:grid;grid-template-columns:1fr auto;padding:10px 12px;border-top:1px solid var(--line-soft)}
-  .arch td{border:0;padding:2px 0}
-  .arch td:nth-child(2){grid-column:1/-1}
-  .arch td.lang{color:var(--ink-2)}
-}
-
-/* ---------- parts ---------- */
-.parts{background:var(--panel);border:2px solid var(--rule)}
-.parts th,.parts td{padding:8px 12px;text-align:left;vertical-align:top;font-size:.92rem}
-.parts thead th{font-size:.82rem;font-variation-settings:"wdth" 80;font-weight:650;color:var(--ink-2);border-bottom:2px solid var(--rule)}
-.parts tbody th[colspan]{font-variation-settings:"wdth" 110;font-weight:780;font-size:1rem;padding-top:16px;border-top:1.5px solid var(--rule)}
-.parts tbody tr:first-child th[colspan]{border-top:0}
-.parts td.qty{font-variant-numeric:tabular-nums;font-weight:700;width:64px}
-.parts td.part{font-weight:650;width:200px}
-.parts td.where{color:var(--ink-2)}
-.parts tr+tr td{border-top:1px solid var(--line-soft)}
-@media (max-width:640px){.parts td.where{font-size:.84rem}.parts td.part{width:auto}}
+/* ---------- tech stack ---------- */
+.tech{margin:0;display:grid;grid-template-columns:minmax(110px,.32fr) 1fr}
+.tech dt,.tech dd{margin:0;padding:18px 0;border-top:1px solid var(--hair)}
+.tech dt{color:var(--ink-2);font-weight:600}
+.tech dd{font-size:1.2rem;font-weight:680;line-height:1.45}
+@media (max-width:620px){.tech{grid-template-columns:1fr}.tech dt{padding-bottom:0}.tech dd{border:0;padding-top:2px;font-size:1.08rem}}
 
 /* ---------- experience ---------- */
 .jobs{list-style:none;margin:0;padding:0}
-.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:12px 48px;padding:28px 0;border-top:1.5px solid var(--rule)}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:12px 48px;padding:32px 0;border-top:1px solid var(--hair)}
 .job h3{margin:0;font-size:1.5rem;overflow-wrap:break-word;hyphens:auto;line-height:1.1;font-weight:780;font-variation-settings:"wdth" 110;letter-spacing:-.015em}
 .job .role{margin:4px 0 0;font-weight:600}
 .job .when{margin:6px 0 0;color:var(--ink-2);font-size:.92rem}
@@ -265,18 +229,13 @@ table{border-collapse:collapse;width:100%}
 @media (max-width:760px){.two{grid-template-columns:1fr;gap:36px}}
 
 /* ---------- contact ---------- */
-.contact{padding:84px 0 56px;border-top:2px solid var(--rule)}
+.contact{padding:96px 0 56px;border-top:1px solid var(--hair)}
 .contact h2{margin:0 0 14px;font-size:1.3rem;font-weight:700;font-variation-settings:"wdth" 100;color:var(--ink-2)}
 .email{display:inline-block;font-weight:800;font-variation-settings:"wdth" 112;font-size:clamp(1.2rem,4.6vw,3.3rem);line-height:1;letter-spacing:-.03em;text-decoration:none;overflow-wrap:anywhere;border-bottom:4px solid var(--line);padding-bottom:6px}
 .email:hover{color:var(--line)}
 .contact-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px}
 @media (max-width:520px){.email{font-variation-settings:"wdth" 92}}
-footer .title-block{grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--rule);margin:56px 0 32px;background:var(--panel)}
-footer .title-block div{border-top:0}
-footer .title-block div:nth-child(2n){border-right:1.5px solid var(--rule)}
-footer .title-block div:last-child{border-right:0}
-@media (max-width:760px){footer .title-block{grid-template-columns:1fr 1fr}footer .title-block div:nth-child(2n){border-right:0}footer .title-block div:nth-child(n+3){border-top:1.5px solid var(--rule)}}
-</style>
+footer footer footer footer @media (max-width:760px){footer </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -290,6 +249,7 @@ footer .title-block div:last-child{border-right:0}
     <nav class="nav" aria-label="Sections">
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
+      <a href="#stack">Stack</a>
       <a href="#journey">Journey</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -348,12 +308,6 @@ footer .title-block div:last-child{border-right:0}
         <p class="verdict" id="verdict" aria-live="polite"></p>
       </div>
 
-      <div class="title-block">
-        <div><b>Drawing</b>Agent request path</div>
-        <div><b>Based on</b><a href="https://github.com/hemanthkumar1012/agentguard" target="_blank" rel="noopener">AgentGuard source</a></div>
-        <div><b>Drawn by</b>Hemanth Kumar</div>
-        <div><b>Revision</b>3, December 2026</div>
-      </div>
     </div>
   </div>
 </section>
@@ -361,55 +315,12 @@ footer .title-block div:last-child{border-right:0}
 <section class="sec" id="work" aria-labelledby="work-h">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="work-h">Projects, drawn as they run</h2>
-      <p>Each project shows the path a request takes through it. I would rather show where the checks sit than list buzzwords.</p>
+      <h2 id="work-h">Projects</h2>
+      <p>Six systems I built around one idea: check the AI's work before anyone relies on it. Screens show sample or demo data.</p>
     </div>
-    <div class="filters" role="group" aria-label="Filter projects">
-      <span class="label">Show</span>
-      <button class="pick" type="button" data-f="all" aria-pressed="true">All</button>
-      <button class="pick" type="button" data-f="agents" aria-pressed="false">AI agents</button>
-      <button class="pick" type="button" data-f="security" aria-pressed="false">Security</button>
-      <button class="pick" type="button" data-f="retrieval" aria-pressed="false">Retrieval and evaluation</button>
-      <button class="pick" type="button" data-f="fullstack" aria-pressed="false">Full stack</button>
-    </div>
-    <p class="legend" aria-hidden="true">
-      <span><i class="io"></i>Input or output</span>
-      <span><i></i>Processing step</span>
-      <span><i class="gate"></i>Check or approval gate</span>
-    </p>
     <ul class="projects" id="projects"></ul>
-    <div class="more-row"><button class="btn ghost small" type="button" id="moreBtn"></button></div>
-  </div>
-</section>
-
-<section class="sec" id="archive" aria-labelledby="arch-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="arch-h">Every public repository</h2>
-      <p>Pulled live from GitHub, newest activity first, so this list stays current without me editing the page.</p>
-    </div>
-    <div class="arch-tools">
-      <label class="visually-hidden" for="archSearch">Filter repositories</label>
-      <input id="archSearch" type="search" placeholder="Filter by name, language or topic">
-      <span class="arch-status" id="archStatus" aria-live="polite">Loading from GitHub…</span>
-    </div>
-    <table class="arch">
-      <thead><tr><th scope="col">Repository</th><th scope="col">What it is</th><th scope="col">Language</th><th scope="col">Last update</th><th scope="col"><span class="visually-hidden">Links</span></th></tr></thead>
-      <tbody id="archBody"></tbody>
-    </table>
-  </div>
-</section>
-
-<section class="sec" id="parts" aria-labelledby="parts-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="parts-h">Parts list</h2>
-      <p>The tools I use, counted from the projects and internships on this page rather than typed in by hand. Qty is how many of them use each one.</p>
-    </div>
-    <table class="parts">
-      <thead><tr><th scope="col">Part</th><th scope="col">Qty</th><th scope="col">Used in</th></tr></thead>
-      <tbody id="partsBody"></tbody>
-    </table>
+    <h3 class="more-h">More projects</h3>
+    <ul class="more" id="more"></ul>
   </div>
 </section>
 
@@ -453,6 +364,23 @@ footer .title-block div:last-child{border-right:0}
         </div>
       </li>
     </ul>
+  </div>
+</section>
+
+<section class="sec" id="stack" aria-labelledby="stack-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="stack-h">Tech stack</h2>
+      <p>Tools used in the projects and internships on this page.</p>
+    </div>
+    <dl class="tech">
+      <dt>AI</dt><dd>LangGraph, LangChain, Gemini API, MCP, ONNX Runtime, scikit-learn</dd>
+      <dt>Languages</dt><dd>Python, TypeScript, JavaScript, Java</dd>
+      <dt>Backend</dt><dd>FastAPI, Node.js, Express.js, Spring Boot, Celery</dd>
+      <dt>Frontend</dt><dd>React.js, Next.js, Tailwind CSS</dd>
+      <dt>Data</dt><dd>PostgreSQL, pgvector, Redis, MongoDB, MySQL, Supabase</dd>
+      <dt>Delivery</dt><dd>Docker, GitHub Actions, Vercel, Render, Prometheus, OpenTelemetry</dd>
+    </dl>
   </div>
 </section>
 
@@ -512,12 +440,6 @@ footer .title-block div:last-child{border-right:0}
 
 <footer>
   <div class="wrap">
-    <div class="title-block">
-      <div><b>Drawn by</b>V. Hemanth Kumar</div>
-      <div><b>Revision</b>3</div>
-      <div><b>Updated</b>December 2026</div>
-      <div><b>Source</b><a href="https://github.com/hemanthkumar1012/Hemanth-kumar-portfolio" target="_blank" rel="noopener">This site on GitHub</a></div>
-    </div>
   </div>
 </footer>
 
@@ -539,94 +461,64 @@ const MEDIA = {
 };
 
 const PROJECTS = [
-  { id:"llm-gateway", name:"LLM Gateway", tags:["fullstack","agents"],
+  { id:"llm-gateway", colour:"#FFCB45", result:["100%","of requests answered in a simulated outage. With one provider and no backup it was 0.2%."], point:"Every team gets its own keys, budget and rate limit, and personal data is hidden before a prompt leaves.", name:"LLM Gateway",
     line:"One address for every AI model. When a provider fails or is slow, the next one answers.",
-    flow:[["io","App request"],["gate","Budget and rate limit"],["step","Hide personal data"],["step","First provider"],["step","Backup provider"],["io","Answer"]],
-    points:["Answered 100% of requests in a simulated outage, against 0.2% with one provider and no backup.","Adds about 3.8 ms to a typical request; 122 tests run against a real Redis.","Each team has its own keys, budget and limits, in a console built with React."],
     stack:["Python","FastAPI","Redis","LangGraph","React","OpenTelemetry","Prometheus","Docker"],
     links:[["Live app","https://llm-gateway-lac.vercel.app"],["Source code","https://github.com/hemanthkumar1012/LLM-Gateway"]] },
-  { id:"retrieval-lab", name:"Retrieval Lab", tags:["retrieval"],
+  { id:"retrieval-lab", colour:"#1E2B52", result:["0.69","keyword search quality (nDCG@10) on 300 benchmark queries, up from 0.42"], point:"It refused all 16 unanswerable questions in a 48-question test.", name:"Retrieval Lab",
     line:"Ask questions over your own documents and get answers that cite the page. Every retrieval choice is measured.",
-    flow:[["io","Question"],["step","pgvector and BM25 search"],["step","Rank fusion"],["step","Cross-encoder rerank"],["gate","Refuse if not in the documents"],["io","Cited answer"]],
-    points:["Replaced Postgres ranking with BM25 in SQL: keyword nDCG@10 went from 0.42 to 0.69 on 300 BEIR SciFact queries.","The same change cut median keyword search time from 54 ms to 6 ms.","Refused all 16 unanswerable questions in a 48-question test."],
     stack:["Python","FastAPI","PostgreSQL","pgvector","ONNX Runtime","Supabase","Redis","Docker","Vercel"],
     links:[["Live app","https://retrieval-lab1.vercel.app"],["Source code","https://github.com/hemanthkumar1012/retrieval-lab"]] },
-  { id:"ledgercrew", name:"LedgerCrew", tags:["agents","fullstack"],
+  { id:"ledgercrew", colour:"#204A38", result:["0","wrong payments in 4,254 stress-test runs, with scripted model mistakes added on purpose"], point:"No agent can approve an invoice. Rules in plain code decide, or a person does.", name:"LedgerCrew",
     line:"A multi-agent workflow that checks supplier invoices before they are paid and sends doubtful ones to a person.",
-    flow:[["io","Invoice"],["step","Reader agent"],["step","Matcher and risk agents"],["gate","Rules in plain code"],["gate","Person decides"],["io","Saved decision"]],
-    points:["No wrong payments in 4,254 stress-test runs where the model's answers were damaged on purpose.","Agents read and match; no agent can approve an invoice.","Work continues from the last saved step if a worker is killed. The live app uses a scripted model."],
     stack:["Python","LangGraph","LangChain","MCP","PostgreSQL","pgvector","Celery","Redis","React","Docker"],
     links:[["Live app","https://ledgercrew.vercel.app"],["Source code","https://github.com/hemanthkumar1012/LedgerCrew"]] },
-  { id:"agentguard", name:"AgentGuard", tags:["security","agents"],
+  { id:"agentguard", colour:"#F2C9C4", result:["4 of 4","published attacks, rebuilt as tests and stopped"], point:"It tracks where data came from, so it can stop private data from leaving after an agent reads untrusted text.", name:"AgentGuard",
     line:"A security layer between AI agents and the tools they call. Every call is decided by fixed rules, with no model in the decision path.",
-    flow:[["io","Agent tool call"],["step","Identify agent"],["step","Inspect data, score risk"],["gate","Policy, Python and OPA"],["gate","Human approval"],["step","Short-lived credential"],["io","Hash-chained audit"]],
-    points:["One enforcement path for every decision, tool run and MCP call.","Credentials bound to one agent, one tool and one scope, and only issued inside the agent's permissions.","Rego policy kept in step with the Python engine by regression tests, with CI on every push."],
     stack:["Python","FastAPI","Next.js","TypeScript","PostgreSQL","Supabase","OPA/Rego","Docker","Pytest"],
     links:[["Source code","https://github.com/hemanthkumar1012/agentguard"]] },
-  { id:"nyna", name:"Nyna AI", tags:["agents","retrieval"],
+  { id:"nyna", colour:"#CFC3F7", result:["Every","cited sentence is checked against the source it points to"], point:"Weak claims are rewritten, and a rewrite is kept only if it does not lower citation precision.", name:"Nyna AI",
     line:"A research agent that writes a cited report, then checks every citation against the passage it points to.",
-    flow:[["io","Question"],["step","Plan sub-questions"],["step","Search arXiv, Wikipedia and web"],["step","BM25 shortlist, embedding rerank"],["step","Cited report"],["gate","Claim check and rewrite"]],
-    points:["Each cited sentence is marked supported, partial or unsupported; flagged claims are rewritten and checked again.","A rewrite is kept only if citation precision does not drop.","Evaluation harness for citation precision, unsupported rate and LLM-as-judge quality."],
     stack:["Python","Gemini API","Docker","Vercel"],
     links:[["Live app","https://ai-research-agent-two-rouge.vercel.app"],["Source code","https://github.com/hemanthkumar1012/AI-Research-Agent"]] },
-  { id:"concall", name:"Concall Pulse", tags:["agents","fullstack"],
+  { id:"concall", colour:"#0E3B3A", result:["112","offline tests, including a fake model that lies on purpose"], point:"Each call is compared with the previous quarter: guidance, new risks and tone.", name:"Concall Pulse",
     line:"Watches NSE and BSE for new earnings-call transcripts and turns each into a summary that cannot quote what the call did not say.",
-    flow:[["io","NSE and BSE filings"],["step","Download and clean"],["step","Gemini summary"],["gate","Code checks quotes and numbers"],["io","WebSocket and signed webhooks"]],
-    points:["Every summary line carries its source sentence, and code (not the model) checks that the sentence and its numbers exist.","Compares each call with the previous quarter: guidance, new risks and tone.","Signed webhooks with a persistent outbox and retries."],
     stack:["Python","Gemini API","WebSocket","Docker","Pytest"],
     links:[["Source code","https://github.com/hemanthkumar1012/concall-pulse"]] },
-  { id:"incidentforge", name:"IncidentForge", tags:["agents","security"],
+  { id:"incidentforge", name:"IncidentForge",
     line:"An incident lab: inject a known fault into a demo shop, let an investigator diagnose it from telemetry, and repair only after a second person approves.",
-    flow:[["io","Shop telemetry"],["step","Injected fault"],["step","Read-only investigation"],["step","Repair tested in sandbox"],["gate","Second-person approval"],["io","Verified recovery"]],
-    points:["The investigator runs as a fixed runbook or with Gemini, using read-only tools over metrics, logs and traces.","Prometheus, Loki and Jaeger for telemetry; config kept as immutable versions with an append-only change log.","Core flow implemented; the README lists exactly what has and has not been run."],
     stack:["Python","FastAPI","PostgreSQL","React","TypeScript","Docker","Prometheus"],
     links:[["Source code","https://github.com/hemanthkumar1012/Incidentforge"]] },
-  { id:"parcelpilot", name:"ParcelPilot AI", tags:["agents"],
+  { id:"parcelpilot", name:"ParcelPilot AI",
     line:"A customer-support agent for parcel questions that answers from records and policy documents, not from memory.",
-    flow:[["io","Customer question"],["gate","Account-scoped tools"],["step","Orders and tickets workbook"],["step","Policy and SOP documents"],["step","Source precedence"],["gate","Confirm before acting"]],
-    points:["Signed agreements override current policy, which overrides past history.","Tool access is limited to the asking customer's own account.","State-changing escalations need explicit confirmation; more than 20 automated tests cover the safety gates."],
     stack:["Python","FastAPI","Pytest","Render"],
     links:[["Live app","https://parcelpilot-ai-agent.onrender.com"],["Source code","https://github.com/hemanthkumar1012/parcelpilot-ai-agent"]] },
-  { id:"applyright", name:"ApplyRight", tags:["fullstack","agents"],
+  { id:"applyright", name:"ApplyRight",
     line:"A hiring platform with separate portals for job seekers and recruiters, with Gemini reading the resumes.",
-    flow:[["io","Resume"],["step","Gemini skill extraction"],["step","Job match and skill gap"],["step","Interview preparation"],["io","Recruiter ATS and ranking"]],
-    points:["FastAPI endpoints for profiles, job postings, applications and applicant tracking.","JWT auth with role checks for job seekers, recruiters and admins.","Analytics dashboards for recruiters."],
     stack:["Python","FastAPI","React","TypeScript","SQLAlchemy","JWT","Docker","Gemini API"],
     links:[["Live app","https://applyright-puce.vercel.app"],["Source code","https://github.com/hemanthkumar1012/hireai"]] },
-  { id:"evallab", name:"LLM Evaluation Lab", tags:["retrieval"],
+  { id:"evallab", name:"LLM Evaluation Lab",
     line:"Versions datasets, prompts and models, scores each run, and blocks a release when quality drops.",
-    flow:[["io","Versioned dataset"],["step","Run prompt and model"],["step","Scorecards"],["step","Regression check"],["gate","Release gate or human review"]],
-    points:["Scores groundedness, refusals, tool-output correctness and resistance to prompt injection.","Records failure reasons, latency, usage and estimated cost for each case.","Uncertain results go to a human review queue."],
     stack:["TypeScript","React","Express","tRPC","MySQL","Drizzle ORM","Vitest","Playwright"],
     links:[["Live app","https://llmevallab-klar2hzi.manus.space/"],["Source code","https://github.com/hemanthkumar1012/llm-evaluation-lab"]] },
-  { id:"ne-route", name:"NE-Route AI", tags:["fullstack"],
+  { id:"ne-route", name:"NE-Route AI",
     line:"A logistics command centre for North East India and three global corridors, planning routes around simulated disruption.",
-    flow:[["io","Road graph and weather"],["step","Random Forest risk model"],["step","Road, air and sea routing"],["step","Cost and CO₂ per option"],["io","Leaflet world map"]],
-    points:["Region packs for North East India, East Africa, Southeast Asia and the Andes on one map.","FastAPI with JWT roles, PostgreSQL with PostGIS, and a separate scikit-learn service.","All data is synthetic and clearly labelled as such."],
     stack:["Python","FastAPI","React","TypeScript","PostgreSQL","scikit-learn","Leaflet","Supabase"],
     links:[["Source code","https://github.com/hemanthkumar1012/NE-Route-AI"]] },
-  { id:"briefready", name:"BriefReady", tags:["agents","fullstack"],
+  { id:"briefready", name:"BriefReady",
     line:"Turns a vague client message into a project brief where every point is backed by a quote. Built as team lead of Team EDITH for CodeCrafters India 2026.",
-    flow:[["io","Client message"],["step","Scan"],["step","Gemini extraction"],["gate","Verify quotes"],["step","Rules"],["io","Brief and questions"]],
-    points:["No quote, no fact: only verified quotations can fill the brief.","Falls back to a rules-only mode when no API key is set.","Flags vague terms and missing decisions, and writes prioritised questions for the client."],
     stack:["Next.js","TypeScript","Gemini API","Vitest","Vercel"],
     links:[["Live app","https://briefready-vert.vercel.app"],["Source code","https://github.com/hemanthkumar1012/briefready"]] },
-  { id:"muse", name:"Muse", tags:["agents","fullstack"],
+  { id:"muse", name:"Muse",
     line:"A chat app where you describe an image or video and an agent on the fal Agent SDK makes it, asking first when the request is unclear.",
-    flow:[["io","Prompt or media"],["step","Agent picks a model"],["gate","Questions and cost approval"],["step","Generate"],["io","Edit or animate"]],
-    points:["Live agent steps and a progress card for each generation.","Videos ask for approval, with the estimated cost, before spending.","The live app runs in demo mode with placeholder images."],
     stack:["Next.js","TypeScript","fal Agent SDK","Vercel"],
     links:[["Live app, demo mode","https://muse-creative-agent.vercel.app"],["Source code","https://github.com/hemanthkumar1012/-muse-creative-agent"]] },
-  { id:"cricket", name:"Cricket Tournament Manager", tags:["fullstack"],
+  { id:"cricket", name:"Cricket Tournament Manager",
     line:"Runs a cricket tournament end to end: teams, fixtures, live scores and automatic points tables.",
-    flow:[["io","React interface"],["gate","JWT auth"],["step","Spring Boot REST API"],["step","JPA and Hibernate"],["io","MySQL"]],
-    points:["Java 21 Spring Boot in a layered architecture.","Live score simulation, standings and tournament statistics.","Docker Compose for the whole stack."],
     stack:["Java","Spring Boot","Hibernate/JPA","MySQL","React","JavaScript","Tailwind CSS","JWT","Docker"],
     links:[["Live app","https://cricket-tournament-ashen.vercel.app"],["Source code","https://github.com/hemanthkumar1012/Cricket-Tournament-Management-System-"]] }
 ];
 
-const TAG_NAMES = {agents:"AI agents", security:"Security", retrieval:"Retrieval and evaluation", fullstack:"Full stack"};
-const VISIBLE_AT_START = 6;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function el(tag, attrs, ...kids){
@@ -646,60 +538,21 @@ function mediaNode(src, cls){
 }
 
 /* ---------- projects ---------- */
-const projList = document.getElementById("projects");
-const moreBtn = document.getElementById("moreBtn");
-let filter = "all", expanded = false;
-PROJECTS.forEach(p=>{
-  const flow = el("ol",{class:"flow","aria-label":"How a request moves through "+p.name});
-  p.flow.forEach(([t,label])=>flow.append(el("li",{class:t}, el("span",{class:"node",text:label}))));
-  const pts = el("ul",{class:"points"}); p.points.forEach(t=>pts.append(el("li",{text:t})));
-  const stack = el("ul",{class:"stack"}); p.stack.forEach(s=>stack.append(el("li",{text:s})));
+const projList = document.getElementById("projects"), moreList = document.getElementById("more");
+PROJECTS.forEach((p,i)=>{
+  const out = (url,text,cls)=>el("a",{class:cls,href:url,target:"_blank",rel:"noopener",text,"aria-label":text+": "+p.name});
+  if (!p.result){
+    moreList.append(el("li",null, el("b",{text:p.name}), el("p",{text:p.line}), ...p.links.map(([t,u])=>out(u,t,""))));
+    return;
+  }
+  const shot = el("a",{class:"shot",href:p.links[0][1],target:"_blank",rel:"noopener",style:"background:"+p.colour});
+  shot.append(el("img",{src:MEDIA.projects[p.id],alt:p.name+" screen",width:"1240",height:"775",loading:i?"lazy":"eager"}));
   const links = el("div",{class:"links"});
-  p.links.forEach(([label,url],i)=>links.append(el("a",{class:"btn small"+(i?" ghost":""),href:url,target:"_blank",rel:"noopener",text:label})));
-  const li = el("li",{class:"project","data-tags":p.tags.join(" ")},
-    el("div",null, el("h3",{text:p.name}), el("p",{class:"tags",text:p.tags.map(t=>TAG_NAMES[t]).join(", ")}), el("p",{class:"line",text:p.line}), flow, pts),
-    el("div",{class:"side"}, mediaNode(MEDIA.projects[p.id],"media"), el("h4",{text:"Built with"}), stack, links)
-  );
-  projList.append(li);
-});
-function applyFilter(){
-  const items = [...projList.children];
-  const match = items.filter(li => filter==="all" || li.dataset.tags.split(" ").includes(filter));
-  items.forEach(li=>li.hidden = true);
-  const limit = (filter==="all" && !expanded) ? VISIBLE_AT_START : Infinity;
-  match.forEach((li,i)=>{ li.hidden = i >= limit; });
-  const hiddenCount = match.length - Math.min(match.length, limit);
-  moreBtn.parentElement.hidden = filter!=="all";
-  moreBtn.textContent = expanded ? "Show fewer projects" : `Show ${hiddenCount} more projects`;
-}
-document.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>{
-  filter = b.dataset.f;
-  document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed", x===b ? "true":"false"));
-  applyFilter();
-}));
-moreBtn.addEventListener("click",()=>{ expanded = !expanded; applyFilter(); if(!expanded) document.getElementById("work").scrollIntoView(); });
-applyFilter();
-
-/* ---------- parts list (counted from PROJECTS) ---------- */
-const PART_GROUPS = [
-  ["Languages",["Python","Java","JavaScript","TypeScript"]],
-  ["Backend",["FastAPI","Node.js","Express","Spring Boot","Celery","tRPC","SQLAlchemy","Hibernate/JPA","WebSocket"]],
-  ["Data",["PostgreSQL","pgvector","Supabase","MongoDB","MySQL","Redis","Drizzle ORM"]],
-  ["AI and ML",["Gemini API","LangGraph","LangChain","MCP","ONNX Runtime","fal Agent SDK","scikit-learn","pandas"]],
-  ["Security",["JWT","OPA/Rego"]],
-  ["Frontend",["React","Next.js","Vite","Tailwind CSS","Leaflet"]],
-  ["Testing and delivery",["Docker","Git","Pytest","Vitest","Playwright","Prometheus","OpenTelemetry","Vercel","Render"]]
-];
-const partsBody = document.getElementById("partsBody");
-const SOURCES = PROJECTS.map(p=>({name:p.name, stack:p.stack})).concat(
-  [...document.querySelectorAll(".job[data-name]")].map(j=>({name:j.dataset.name, stack:[...j.querySelectorAll(".stack li")].map(li=>li.textContent)})));
-PART_GROUPS.forEach(([group, parts])=>{
-  partsBody.append(el("tr",null, el("th",{colspan:"3",scope:"colgroup",text:group})));
-  parts.map(part=>[part, SOURCES.filter(p=>p.stack.includes(part)).map(p=>p.name)])
-       .filter(([,used])=>used.length)
-       .sort((a,b)=>b[1].length-a[1].length)
-       .forEach(([part,used])=>partsBody.append(el("tr",null,
-          el("td",{class:"part",text:part}), el("td",{class:"qty",text:String(used.length)}), el("td",{class:"where",text:used.join(", ")}))));
+  p.links.forEach(([t,u],k)=>links.append(out(u,t,"btn small"+(k?" ghost":""))));
+  projList.append(el("li",{class:"project"}, shot,
+    el("div",null, el("h3",{text:p.name}), el("p",{class:"line",text:p.line}),
+      el("p",{class:"result"}, el("b",{text:p.result[0]}), el("span",{text:p.result[1]})),
+      el("p",{class:"point",text:p.point}), el("p",{class:"built",text:p.stack.join(", ")}), links)));
 });
 
 /* ---------- hero media slot ---------- */
@@ -950,69 +803,6 @@ document.getElementById("ownForm").addEventListener("submit", ev=>{
 choose(picks[1]);
 setTimeout(()=>run(SCENARIOS.refund), reduceMotion ? 0 : 700);
 
-/* ---------- archive (live from GitHub, saved copy as fallback) ---------- */
-const HIDE = new Set(["codealpha_tasks","hemanthkumar1012","finch-cactus-plum-kite","hemanthkumar"]);
-const DESC = {
-  "LLM-Gateway":["One address for every LLM call, with automatic fallback","https://llm-gateway-lac.vercel.app"],
-  "LedgerCrew":["Multi-agent workflow that checks supplier invoices","https://ledgercrew.vercel.app"],
-  "-muse-creative-agent":["Muse, an AI creative agent on the fal Agent SDK","https://muse-creative-agent.vercel.app"],
-  "composio-app-research":["Agent-driven research on 100 apps with accuracy checks, Composio take-home"],
-  "briefready":["BriefReady: vague client messages to quote-backed briefs, Team EDITH","https://briefready-vert.vercel.app"],
-  "concall-pulse":["NSE and BSE earnings-call watcher with verified Gemini summaries"],
-  "parcelpilot-platform":["Multi-tenant shipment tracking with SLA tickets and an AI support assistant"],
-  "agentguard":["Runtime security and control plane for AI agents"],
-  "retrieval-lab":["Measured hybrid retrieval: pgvector, full-text, reranking, semantic cache","https://retrieval-lab1.vercel.app"],
-  "llm-evaluation-lab":["Evaluation and release-gating platform for LLM workflows","https://llmevallab-klar2hzi.manus.space/"],
-  "cognifyz-ml-internship":["Cognifyz ML internship: rating regression, recommender, cuisine classifier, maps"],
-  "NE-Route-AI":["Logistics command centre for North East India and global corridors"],
-  "Incidentforge":["AI incident investigation with sandboxed, approved recovery"],
-  "AI-Research-Agent":["Nyna AI: a research agent that verifies its own citations"],
-  "Hemanth-kumar-portfolio":["This portfolio","https://hemanthkumar1012.github.io/Hemanth-kumar-portfolio/"],
-  "Baby-bloom":["Baby Bloom: baby products D2C store, MERN"],
-  "BAKEHOUSE":["BAKEHOUSE: bakery quick-commerce store, MERN"],
-  "kinder-garden-schools-os":["Multi-tenant pre-school management platform"],
-  "sevasetu-bharat-agentic-2026":["SevaSetu: citizen questions to evidence-backed action plans, BHARAT AGENTIC 2026"],
-  "verity-enterprise-agent":["Earlier research agent: hybrid retrieval, MCP tools, human approvals"],
-  "invexom-cybersecurity-awareness-assessment":["Employee cybersecurity awareness assessment and checklist"],
-  "Cricket-Tournament-Management-System-":["Cricket tournament management in Spring Boot and React","https://cricket-tournament-ashen.vercel.app"],
-  "company-intranet-portal":["Multi-tenant intranet: attendance, leave, payslips, policy assistant"],
-  "crm-system":["Support ticketing CRM","https://crm-system-nkaj.onrender.com/"],
-  "parcelpilot-hiver-sde-intern":["ParcelPilot build with TF-IDF retrieval, LLM-as-judge and golden-set CI"],
-  "lld-practice-lab":["Low-level design interview practice with AI-graded rubrics"],
-  "hireai":["ApplyRight recruitment platform","https://applyright-puce.vercel.app"],
-  "aegis":["Authorisation gateway for workloads and agents with anomaly detection"],
-  "ParcelPilot":["ParcelPilot logistics API, first version"],
-  "leetcode-solutions":["LeetCode solutions"],
-  "parcelpilot-ai-agent":["Evidence-first parcel support agent","https://parcelpilot-ai-agent.onrender.com"]
-};
-const SAVED = [["-muse-creative-agent","TypeScript","2026-12-07"],["briefready","TypeScript","2026-12-05"],["concall-pulse","Python","2026-11-26"],["composio-app-research","Python","2026-11-23"],["cognifyz-ml-internship","HTML","2026-11-22"],["NE-Route-AI","Python","2026-11-15"],["AI-Research-Agent","JavaScript","2026-11-15"],["Hemanth-kumar-portfolio","HTML","2026-11-11"],["agentguard","Python","2026-11-09"],["Incidentforge","Python","2026-11-09"],["Baby-bloom","JavaScript","2026-11-03"],["BAKEHOUSE","JavaScript","2026-11-03"],["retrieval-lab","Python","2026-10-30"],["kinder-garden-schools-os","JavaScript","2026-10-01"],["sevasetu-bharat-agentic-2026","TypeScript","2026-10-01"],["verity-enterprise-agent","Python","2026-09-30"],["invexom-cybersecurity-awareness-assessment","","2026-09-30"],["llm-evaluation-lab","TypeScript","2026-09-29"],["Cricket-Tournament-Management-System-","JavaScript","2026-09-29"],["parcelpilot-platform","Python","2026-09-22"],["company-intranet-portal","TypeScript","2026-09-14"],["crm-system","JavaScript","2026-09-12"],["parcelpilot-hiver-sde-intern","Python","2026-09-12"],["codealpha_tasks","JavaScript","2026-09-10"],["lld-practice-lab","TypeScript","2026-09-09"],["hireai","TypeScript","2026-09-06"],["aegis","Python","2026-09-01"],["ParcelPilot","JavaScript","2026-08-30"],["leetcode-solutions","","2026-08-28"],["parcelpilot-ai-agent","Python","2026-08-21"]];
-let repos = [];
-const archBody = document.getElementById("archBody");
-const archStatus = document.getElementById("archStatus");
-const fmtDate = d => new Date(d).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
-function drawArchive(){
-  const q = document.getElementById("archSearch").value.trim().toLowerCase();
-  const rows = repos.filter(r=>!q || (r.name+" "+r.desc+" "+r.lang).toLowerCase().includes(q));
-  archBody.textContent = "";
-  rows.forEach(r=>{
-    const links = el("td",{class:"lnk"}, el("a",{href:r.url,target:"_blank",rel:"noopener",text:"Code"}));
-    if (r.live) links.append(el("a",{href:r.live,target:"_blank",rel:"noopener",text:"Live"}));
-    archBody.append(el("tr",null, el("td",{text:r.name}), el("td",{text:r.desc}), el("td",{class:"lang",text:r.lang||"Docs"}), el("td",{class:"when",text:fmtDate(r.pushed)}), links));
-  });
-  if (!rows.length) archBody.append(el("tr",null, el("td",{colspan:"5",text:"No repository matches that filter. Try a language such as Python."})));
-  archStatus.dataset.count = rows.length;
-}
-function setRepos(list, live){
-  repos = list.filter(r=>!HIDE.has(r.name));
-  archStatus.textContent = live ? `${repos.length} repositories, live from GitHub.` : `${repos.length} repositories, from a saved copy (8 Dec 2026) because GitHub did not respond.`;
-  drawArchive();
-}
-fetch("https://api.github.com/users/hemanthkumar1012/repos?per_page=100&sort=pushed",{headers:{Accept:"application/vnd.github+json"}})
-  .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
-  .then(data=>setRepos(data.filter(r=>!r.fork).map(r=>({name:r.name, desc:(DESC[r.name]||[])[0] || r.description || "Code repository", lang:r.language, pushed:r.pushed_at, url:r.html_url, live:(DESC[r.name]||[])[1] || r.homepage || ""})), true))
-  .catch(()=>setRepos(SAVED.map(([name,lang,pushed])=>({name, desc:(DESC[name]||[])[0]||"Code repository", lang, pushed, url:"https://github.com/hemanthkumar1012/"+name, live:(DESC[name]||[])[1]||""})), false));
-document.getElementById("archSearch").addEventListener("input", drawArchive);
-
 /* ---------- copy email, nav highlight ---------- */
 document.getElementById("copyBtn").addEventListener("click", async ()=>{
   const out = document.getElementById("copied"), btn = document.getElementById("copyBtn");
@@ -1026,7 +816,7 @@ const navLinks = [...document.querySelectorAll(".nav a")];
 const io = new IntersectionObserver(entries=>{
   entries.forEach(en=>{ if (en.isIntersecting){ navLinks.forEach(a=>a.setAttribute("aria-current", a.getAttribute("href")==="#"+en.target.id ? "true":"false")); } });
 },{rootMargin:"-45% 0px -50% 0px"});
-["work","experience","journey","contact"].forEach(id=>io.observe(document.getElementById(id)));
+["work","experience","stack","journey","contact"].forEach(id=>io.observe(document.getElementById(id)));
 </script>
 </body>
 </html>
