@@ -4,7 +4,7 @@
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Color, Fog, Group, Mesh, Points, InstancedMesh, InstancedBufferAttribute, BufferGeometry, BufferAttribute,
   PlaneGeometry, BoxGeometry, CylinderGeometry, SphereGeometry, TorusGeometry, TubeGeometry, CircleGeometry, RingGeometry, CatmullRomCurve3, Vector2, Vector3, Object3D, Quaternion,
-  ShaderMaterial, MeshStandardMaterial, MeshPhysicalMaterial, MeshBasicMaterial, DirectionalLight, PointLight, AdditiveBlending, DoubleSide, Matrix4,
+  ShaderMaterial, MeshStandardMaterial, MeshPhysicalMaterial, MeshBasicMaterial, DirectionalLight, AdditiveBlending, DoubleSide, Matrix4,
   ACESFilmicToneMapping, PCFShadowMap, PMREMGenerator, EquirectangularReflectionMapping, TextureLoader, SRGBColorSpace, HalfFloatType, WebGLRenderTarget, DataTexture
 } from "three";
 import { EXRLoader } from "three/addons/loaders/EXRLoader.js";
@@ -59,8 +59,7 @@ export async function start({ canvas, scrim, animate, base = "./" }) {
   /* ---------- lights ---------- */
   const key = new DirectionalLight("#fff4e6", 1.5); key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -.0006; key.shadow.normalBias = .03;
   Object.assign(key.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 44 }); scene.add(key, key.target);
-  const rim = new DirectionalLight(accent, 1.5); scene.add(rim, rim.target);
-  const lamp = new PointLight(accent, 26, 30, 1.8); scene.add(lamp);
+  const rim = new DirectionalLight(accent, 2); scene.add(rim, rim.target);
 
   /* ---------- materials ---------- */
   const scratch = brushed(), hex = mesh();
@@ -99,21 +98,26 @@ export async function start({ canvas, scrim, animate, base = "./" }) {
   {
     const f = rackFront(), W = 4.3, H = 12.9, X = small ? 11 : 16, list = [], n = Math.floor((26 - HALL_END) / W);
     for (let i = 0; i < n; i++) { const z = 24 - i * W; list.push([-X, FLOOR + H / 2, z, 0, Math.PI / 2], [X, FLOOR + H / 2, z, 0, -Math.PI / 2]); }
-    const front = new MeshStandardMaterial({ map: f.map, normalMap: f.normalMap, emissiveMap: f.emissiveMap, emissive: "#ffffff", emissiveIntensity: 2.2, metalness: .5, roughness: .48, color: "#9a9ca6" });
-    front.onBeforeCompile = s => {
-      s.uniforms.time = U.time; s.uniforms.accent = U.accent;
-      s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying float vI;varying vec2 vR;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvI=float(gl_InstanceID);vR=uv;");
-      s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vI;varying vec2 vR;uniform float time;uniform vec3 accent;float hh(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}")
-        .replace("#include <emissivemap_fragment>", `vec3 em=texture2D(emissiveMap,vEmissiveMapUv).rgb;vec2 cell=floor(vR*vec2(64.,190.))+vI*7.3;float r=hh(cell),bl=step(.32,fract(r*7.+floor(time*(1.5+r*7.))*.37));float bar=step(.8,min(em.r,min(em.g,em.b)));totalEmissiveRadiance*=mix(em*mix(.12,1.,bl),accent*(.55+.45*sin(time*1.4-vI*.6)),bar);`);
-    };
+    const front = new ShaderMaterial({ uniforms: { ...U, map: { value: f.map }, nm: { value: f.normalMap }, em: { value: f.emissiveMap } },
+      vertexShader: "varying vec2 vR;varying float vI,z,sd;varying vec3 w;void main(){vI=float(gl_InstanceID);vR=uv;vec4 q=instanceMatrix*vec4(position,1.);w=q.xyz;sd=q.x<0.?1.:-1.;vec4 m=viewMatrix*q;z=-m.z;gl_Position=projectionMatrix*m;}",
+      fragmentShader: `varying vec2 vR;varying float vI,z,sd;varying vec3 w;uniform sampler2D map,nm,em;uniform float time,near,far;uniform vec3 accent,haze;float hh(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}
+        void main(){vec3 c=texture2D(map,vR).rgb,t=texture2D(nm,vR).rgb*2.-1.,e=texture2D(em,vR).rgb;
+          vec3 N=normalize(vec3(sd*t.z,t.y,-sd*t.x)),V=normalize(cameraPosition-w);
+          /* ceiling light row and the glow of the aisle */
+          vec3 L=normalize(vec3(sd*9.4,10.9-w.y,(floor(w.z/9.)*9.+4.5-w.z)*.35)),Hh=normalize(L+V);float fall=26./(26.+dot(vec2(9.4,10.9-w.y),vec2(9.4,10.9-w.y))*.5);
+          float d=max(dot(N,L),0.),sp=pow(max(dot(N,Hh),0.),26.);vec3 lamp=mix(vec3(1.),accent,.45);
+          vec3 o=c*lamp*(d*9.*fall+2.4)+lamp*sp*1.1*fall*(.1+c*5.)+mix(accent,vec3(1.),.35)*(.012+.06*pow(1.-max(dot(N,V),0.),2.))*(.4+fall)*(.35+c*22.);
+          float r=hh(floor(vR*vec2(64.,190.))+vI*7.3),bl=step(.32,fract(r*7.+floor(time*(1.5+r*7.))*.37)),bar=step(.8,min(e.r,min(e.g,e.b)));
+          o+=2.2*mix(e*mix(.12,1.,bl),e*accent*(.55+.45*sin(time*1.4-vI*.6)),bar);
+          gl_FragColor=vec4(mix(o,haze,smoothstep(near,far,z)),1.);${END}}` });
     const fr = inst(new PlaneGeometry(W - .16, H), front, list.map(p => [p[0] + (p[0] < 0 ? .02 : -.02), p[1], p[2], 0, p[4]]));
-    const shell = inst(new BoxGeometry(W - .05, H + .12, .5), M.powder, list.map(p => [p[0] + (p[0] < 0 ? -.27 : .27), p[1], p[2], 0, p[4]]));
+    const shell = inst(new BoxGeometry(W - .05, H + .12, .5), new MeshBasicMaterial({ color: "#0b0c11" }), list.map(p => [p[0] + (p[0] < 0 ? -.27 : .27), p[1], p[2], 0, p[4]]));
     fr.frustumCulled = shell.frustumCulled = false; hall.add(fr, shell);
     /* light panels */
     const lights = [], frames = []; for (let z = 18; z > HALL_END + 4; z -= 9) for (const x of small ? [-4.5, 4.5] : [-6.6, 6.6]) { lights.push([x, 10.9, z]); frames.push([x, 11.05, z]); }
     const tube = new ShaderMaterial({ uniforms: U, vertexShader: "varying float z;void main(){vec4 m=modelViewMatrix*instanceMatrix*vec4(position,1.);z=-m.z;gl_Position=projectionMatrix*m;}", fragmentShader: `varying float z;uniform vec3 accent,haze;uniform float near,far;void main(){vec3 c=mix(vec3(1.),accent,.45)*3.2;gl_FragColor=vec4(mix(c,haze,smoothstep(near,far*1.15,z)*.92),1.);${END}}` });
     const L = inst(new BoxGeometry(.5, .06, 6.4), tube, lights), F = inst(new BoxGeometry(.9, .22, 6.8), M.powder, frames); L.frustumCulled = F.frustumCulled = false; hall.add(L, F);
-    const len = 26 - HALL_END, mid = (26 + HALL_END) / 2, ceil = new Mesh(new PlaneGeometry(X * 2 + 2, len), std("#0a0b10", .3, .8)); ceil.rotation.x = Math.PI / 2; ceil.position.set(0, 12.4, mid); hall.add(ceil);
+    const len = 26 - HALL_END, mid = (26 + HALL_END) / 2, ceil = new Mesh(new PlaneGeometry(X * 2 + 2, len), new MeshBasicMaterial({ color: "#07080c" })); ceil.rotation.x = Math.PI / 2; ceil.position.set(0, 12.4, mid); hall.add(ceil);
     const rungs = []; for (let z = 22; z > HALL_END; z -= 1.3) for (const x of [-X + 3.4, X - 3.4]) rungs.push([x, 8.9, z]); const rg = inst(new BoxGeometry(2, .07, .1), M.steel, rungs); rg.frustumCulled = false; hall.add(rg);
     const rails = [], cab = []; for (const x of [-X + 3.4, X - 3.4]) { rails.push([x - 1, 8.98, mid], [x + 1, 8.98, mid]); for (let k = 0; k < 7; k++) cab.push([x - .75 + k * .25, 9.05 + (k % 2) * .05, mid, Math.PI / 2]); }
     const rl = inst(new BoxGeometry(.07, .26, len), M.steel, rails), cb = inst(new CylinderGeometry(.1, .1, len, 8), std("#20242e", .1, .5), cab); rl.frustumCulled = cb.frustumCulled = false; hall.add(rl, cb);
@@ -124,13 +128,13 @@ export async function start({ canvas, scrim, animate, base = "./" }) {
       fragmentShader: `uniform sampler2D tDiffuse;uniform vec3 accent,haze;uniform float near,far,amount;varying vec4 vUv;varying vec3 w;varying float z;
         float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
         void main(){vec2 uv=vUv.xy/vUv.w;vec2 t=w.xz/3.2,g=abs(fract(t)-.5),fw=fwidth(t);float seam=max(smoothstep(.5-.008-fw.x,.5,g.x),smoothstep(.5-.008-fw.y,.5,g.y))*exp(-z*.022);
-          float wear=n(w.xz*1.7)*.6+n(w.xz*9.)*.4;vec3 v=normalize(cameraPosition-w);float fr=.1+.9*pow(1.-max(v.y,0.),4.);
-          vec3 r=vec3(0.);if(amount>0.){float b=.0026+.0016*n(w.xz*.35);for(int i=0;i<9;i++){float a=float(i)-4.;r+=min(texture2D(tDiffuse,uv+vec2(b*.45*sin(a*2.4),b*a)).rgb,vec3(3.))/9.;}}
+          float wear=n(w.xz*2.1);vec3 v=normalize(cameraPosition-w);float fr=.1+.9*pow(1.-max(v.y,0.),4.);
+          vec3 r=vec3(0.);if(amount>0.){float b=.0026;for(int i=0;i<5;i++){float a=(float(i)-2.)*1.9;r+=min(texture2D(tDiffuse,uv+vec2(b*.45*sin(a*2.4),b*a)).rgb,vec3(3.))/5.;}}
           else r=mix(haze,accent,.25)*(.25+1.6*exp(-pow(abs(abs(w.x)-6.6)*.55,2.)));
           vec3 c=mix(vec3(.013,.014,.019),haze,.22)*(.75+.4*wear)*(1.+.35*(h(floor(t))-.5));c+=r*fr*(.95-.35*wear)*.8;c*=1.-seam*.75;
           gl_FragColor=vec4(mix(c,haze,smoothstep(near,far,z)),1.);${END}}`
     };
-    const plane = new PlaneGeometry(X * 2, len), floor = new Reflector(plane, { textureWidth: 1024, textureHeight: 576, clipBias: .003, shader, multisample: 0 });
+    const plane = new PlaneGeometry(X * 2, len), floor = new Reflector(plane, { textureWidth: 768, textureHeight: 400, clipBias: .003, shader, multisample: 0 });
     floor.rotation.x = -Math.PI / 2; floor.position.set(0, FLOOR, mid); Object.assign(floor.material.uniforms, { time: U.time, accent: U.accent, haze: U.haze, near: U.near, far: U.far }); hall.add(floor);
     const orig = floor.onBeforeRender; floor.onBeforeRender = (...a) => { if (Q.reflect) { const m = sky.material.uniforms.inv.value.clone(); orig.apply(floor, a); sky.material.uniforms.inv.value.copy(m); } }; hall.userData.floor = floor;
   }
@@ -268,8 +272,8 @@ export async function start({ canvas, scrim, animate, base = "./" }) {
 
   /* ---------- output ---------- */
   let W = 0, H = 0, composer = null, bloom = null;
-  const makeComposer = () => { const rt = new WebGLRenderTarget(4, 4, { type: HalfFloatType, samples: 4 }); composer = new EffectComposer(renderer, rt); composer.addPass(new RenderPass(scene, camera)); bloom = new UnrealBloomPass(new Vector2(4, 4), .3, .5, 1.05); composer.addPass(bloom); composer.addPass(new OutputPass()); };
-  const apply = () => { const h = small ? H + 90 : H; renderer.shadowMap.enabled = key.castShadow = Q.shadow; hall.userData.floor.material.uniforms.amount.value = Q.reflect ? 1 : 0; renderer.setPixelRatio(Q.ratio); renderer.setSize(W, h, false); if (Q.bloom) { if (!composer) makeComposer(); composer.setPixelRatio(Q.ratio); composer.setSize(W, h); bloom.setSize(W * Q.ratio / 2, h * Q.ratio / 2); } };
+  const makeComposer = () => { const rt = new WebGLRenderTarget(4, 4, { type: HalfFloatType, samples: 2 }); composer = new EffectComposer(renderer, rt); composer.addPass(new RenderPass(scene, camera)); bloom = new UnrealBloomPass(new Vector2(4, 4), .3, .5, 1.05); composer.addPass(bloom); composer.addPass(new OutputPass()); };
+  const apply = () => { const h = small ? H + 90 : H; renderer.shadowMap.enabled = key.castShadow = Q.shadow; hall.userData.floor.material.uniforms.amount.value = Q.reflect ? 1 : 0; renderer.setPixelRatio(Q.ratio); renderer.setSize(W, h, false); if (Q.bloom) { if (!composer) makeComposer(); composer.setPixelRatio(Q.ratio); composer.setSize(W, h); bloom.setSize(W * Q.ratio / 2.6, h * Q.ratio / 2.6); } };
   const size = () => { if (innerWidth === W && small && Math.abs(innerHeight - H) < 140) { measure(); return; } W = innerWidth; H = innerHeight; const h = small ? H + 90 : H; camera.aspect = W / h; camera.fov = camera.aspect < 1 ? 66 : 50; camera.updateProjectionMatrix(); U.aspect.value = camera.aspect; apply(); measure(); };
 
   const look = new Vector3(), foc = new Vector3(); let pos = 0, time = 4, px = 0, py = 0, mx = 0, my = 0;
@@ -279,11 +283,11 @@ export async function start({ canvas, scrim, animate, base = "./" }) {
     const target = station(); pos = animate.on ? pos + (target - pos) * (1 - Math.exp(-dt * 5)) : Math.round(target); if (Math.abs(target - pos) < 1e-4) pos = target;
     U.time.value = time; px += (mx - px) * Math.min(1, dt * 3); py += (my - py) * Math.min(1, dt * 3);
     const i = Math.min(4, Math.floor(pos)), f = pos - i, s = smooth(f);
-    haze.lerpColors(LOOK[i][0], LOOK[i + 1][0], s); accent.lerpColors(LOOK[i][1], LOOK[i + 1][1], s); rim.color.copy(accent); lamp.color.copy(accent); U.space.value = smooth(clamp((pos - 3.7) / .8, 0, 1));
+    haze.lerpColors(LOOK[i][0], LOOK[i + 1][0], s); accent.lerpColors(LOOK[i][1], LOOK[i + 1][1], s); rim.color.copy(accent); U.space.value = smooth(clamp((pos - 3.7) / .8, 0, 1));
     const e = f * .35 + s * .65, z = -(i + e) * GAP, bend = Math.sin(f * Math.PI);
     camera.position.set((i % 2 ? 1 : -1) * bend * 2.2 + px * 1.9, 1.3 + bend * 1.1 - py * 1.2, z + 15); look.set((i % 2 ? -1 : 1) * bend * 1.5 - px, .5 - bend * .6, z - 6); camera.lookAt(look); camera.rotation.z += bend * (i % 2 ? .035 : -.035);
     camera.updateMatrixWorld(); sky.material.uniforms.inv.value.multiplyMatrices(camera.matrixWorld, camera.projectionMatrixInverse);
-    const n = Math.round(pos); foc.copy(st(n)); lamp.position.set(foc.x - 7, 4.5, foc.z + 7); lamp.intensity = n === 5 ? 0 : 26; key.target.position.copy(foc); key.position.set(foc.x - 9, foc.y + 13, foc.z + 14); rim.target.position.copy(foc); rim.position.set(foc.x + 9, foc.y + 3, foc.z - 9); key.target.updateMatrixWorld(); rim.target.updateMatrixWorld();
+    const n = Math.round(pos); foc.copy(st(n)); key.target.position.copy(foc); key.position.set(foc.x - 9, foc.y + 13, foc.z + 14); rim.target.position.copy(foc); rim.position.set(foc.x + 9, foc.y + 3, foc.z - 9); key.target.updateMatrixWorld(); rim.target.updateMatrixWorld();
     hall.visible = z + 15 > HALL_END - 2; if (pos > 2.4) groups[5].userData.load();
     groups.forEach((g, k) => { const near = k === 5 ? 1 : 1.35; g.parent.visible = pos > k - near && pos < k + .6; const go = k === 5 || k === 0 ? 0 : smooth(clamp((scrollY - marks[k]) / innerHeight * 2 - .5, 0, 1)); g.parent.position.y = restY(k) + go * 17; g.parent.position.x = st(k).x + go * 5 + (k === 5 && !small ? 1.9 : 0); g.parent.rotation.z = go * -.4; });
     tick.forEach(([k, fn]) => { if (groups[k].parent.visible) fn(time, 1 - clamp(Math.abs(pos - k) * 1.6, 0, 1)); });
@@ -292,7 +296,7 @@ export async function start({ canvas, scrim, animate, base = "./" }) {
   }
 
   /* ---------- keep it smooth: drop effects first, sharpness last ---------- */
-  const steps = [() => { Q.ratio = Math.min(Q.ratio, 1.25); }, () => { Q.reflect = false; }, () => { Q.bloom = false; }, () => { Q.shadow = false; }, () => { Q.ratio = Math.min(Q.ratio, 1); }];
+  const steps = [() => { Q.ratio = Math.min(Q.ratio, 1.15); }, () => { Q.reflect = false; }, () => { Q.bloom = false; }, () => { Q.shadow = false; }, () => { Q.ratio = Math.min(Q.ratio, 1); }];
   let gaps = [], step = 0, before = 0, snap = null, miss = 0, done = false;
   const tune = gap => {
     if (done || gap > 400) return; gaps.push(gap); if (gaps.length < 24) return;
@@ -303,7 +307,7 @@ export async function start({ canvas, scrim, animate, base = "./" }) {
   let last = 0, raf = 0;
   const loop = now => { raf = 0; const gap = now - last, dt = Math.min(.05, gap / 1000); last = now; if (animate.on) time += dt; draw(dt); tune(gap); if (animate.on && !document.hidden) raf = requestAnimationFrame(loop); };
   const wake = () => { if (!raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } };
-  const api = { wake, Q, renderer, step: (t, w) => { time = t; pos = w ?? station(); draw(0); }, set: q => { Object.assign(Q, q); apply(); } };
+  const api = { scene, wake, Q, renderer, step: (t, w) => { time = t; pos = w ?? station(); draw(0); }, set: q => { Object.assign(Q, q); apply(); } };
   size();
   if (renderer.compileAsync) { groups.forEach(g => { g.parent.visible = true; }); await renderer.compileAsync(scene, camera); }
   addEventListener("resize", () => { size(); wake(); }); addEventListener("scroll", wake, { passive: true }); document.addEventListener("visibilitychange", wake); new ResizeObserver(() => { measure(); wake(); }).observe(document.body);
