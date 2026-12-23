@@ -10,10 +10,8 @@ import {
 import { EXRLoader } from "three/addons/loaders/EXRLoader.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { Reflector } from "three/addons/objects/Reflector.js";
-import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
-import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
-import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { FullScreenQuad } from "three/addons/postprocessing/Pass.js";
 import { pcb, die, etched, rackFront, mesh, brushed, rnd } from "./textures.src.js";
 
 const GAP = 46, FLOOR = -4.6, IDS = ["top", "work", "experience", "stack", "journey", "contact"], HALL_END = -GAP * 4.45;
@@ -136,7 +134,7 @@ export async function start({ canvas, scrim, animate, base = "./" }) {
     };
     const plane = new PlaneGeometry(X * 2, len), floor = new Reflector(plane, { textureWidth: 768, textureHeight: 400, clipBias: .003, shader, multisample: 0 });
     floor.rotation.x = -Math.PI / 2; floor.position.set(0, FLOOR, mid); Object.assign(floor.material.uniforms, { time: U.time, accent: U.accent, haze: U.haze, near: U.near, far: U.far }); hall.add(floor);
-    const orig = floor.onBeforeRender; floor.onBeforeRender = (...a) => { if (Q.reflect) { const m = sky.material.uniforms.inv.value.clone(); orig.apply(floor, a); sky.material.uniforms.inv.value.copy(m); } }; hall.userData.floor = floor;
+    const orig = floor.onBeforeRender; floor.onBeforeRender = (...a) => { if (Q.reflect && !second) { const m = sky.material.uniforms.inv.value.clone(); orig.apply(floor, a); sky.material.uniforms.inv.value.copy(m); } }; hall.userData.floor = floor;
   }
 
   /* ---------- data moving through fibre set into the floor ---------- */
@@ -241,8 +239,8 @@ export async function start({ canvas, scrim, animate, base = "./" }) {
         float cl(vec3 p){vec3 q=p*1.5+vec3(time*.012,0.,time*.006);q+=.55*vec3(ns(q*1.6),ns(q*1.6+7.),ns(q*1.6+13.));float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*ns(q);q=q*2.17+3.1;a*=.5;}return smoothstep(.5,.78,s);}
         void main(){vec3 N=normalize(n),V=normalize(cameraPosition-w);float d=dot(N,sun);vec3 c=texture2D(day,vUv).rgb;vec3 lin=pow(c,vec3(1.12));float sea=smoothstep(.02,.1,c.b-max(c.r,c.g)*1.02);
           float lit=smoothstep(-.06,.32,d);float clouds=cl(o*.72),shade=cl((o+vec3(.05,-.04,-.04))*.72);
-          vec3 col=lin*(1.-.45*shade)*2.3*max(d,0.);vec3 H=normalize(sun+V);col+=sea*pow(max(dot(N,H),0.),70.)*vec3(1.,.86,.66)*1.5*(1.-clouds);
-          col=mix(col,vec3(1.)*max(d+.04,0.)*1.55,clouds*.86);col+=vec3(1.,.36,.12)*.22*smoothstep(.2,0.,abs(d-.03))*(.4+clouds);
+          vec3 col=lin*(1.-.45*shade)*1.75*max(d,0.);vec3 H=normalize(sun+V);col+=sea*pow(max(dot(N,H),0.),70.)*vec3(1.,.86,.66)*1.5*(1.-clouds);
+          col=mix(col,vec3(1.)*max(d+.04,0.)*.92,clouds*.86);col+=vec3(1.,.36,.12)*.22*smoothstep(.2,0.,abs(d-.03))*(.4+clouds);
           float nt=texture2D(dark,vUv).r;col+=pow(nt,1.7)*vec3(1.,.66,.3)*2.6*(1.-lit)*(1.-clouds*.7);col+=lin*.012;
           float f=pow(1.-max(dot(N,V),0.),3.2);col+=vec3(.2,.48,1.)*f*1.15*smoothstep(-.25,.5,d);gl_FragColor=vec4(col,1.);${END}}` }));
     earth.userData.noShadow = true; globe.add(earth);
@@ -271,9 +269,18 @@ export async function start({ canvas, scrim, animate, base = "./" }) {
   const station = () => { const y = scrollY; let i = 0; while (i < 4 && y >= marks[i + 1]) i++; return i + clamp((y - marks[i]) / Math.max(1, marks[i + 1] - marks[i]), 0, 1); };
 
   /* ---------- output ---------- */
-  let W = 0, H = 0, composer = null, bloom = null;
-  const makeComposer = () => { const rt = new WebGLRenderTarget(4, 4, { type: HalfFloatType, samples: 4 }); composer = new EffectComposer(renderer, rt); composer.addPass(new RenderPass(scene, camera)); bloom = new UnrealBloomPass(new Vector2(4, 4), .3, .5, 1.05); composer.addPass(bloom); composer.addPass(new OutputPass()); };
-  const apply = () => { const h = small ? H + 90 : H; renderer.shadowMap.enabled = key.castShadow = Q.shadow; hall.userData.floor.material.uniforms.amount.value = Q.reflect ? 1 : 0; renderer.setPixelRatio(Q.ratio); renderer.setSize(W, h, false); if (Q.bloom) { if (!composer) makeComposer(); composer.setPixelRatio(Q.ratio); composer.setSize(W, h); bloom.setSize(W * Q.ratio / 2.6, h * Q.ratio / 2.6); } };
+  let W = 0, H = 0, glowRT = null, bloom = null, veil = null, second = false;
+  /* glow: the frame is drawn sharp to the page, then a small copy is blurred and added on top */
+  const makeGlow = () => {
+    glowRT = new WebGLRenderTarget(4, 4, { type: HalfFloatType, samples: 4 }); bloom = new UnrealBloomPass(new Vector2(4, 4), .3, .55, 1.05);
+    veil = new FullScreenQuad(new ShaderMaterial({ uniforms: { t: { value: null } }, transparent: true, depthTest: false, depthWrite: false, blending: AdditiveBlending, vertexShader: "varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}", fragmentShader: `varying vec2 u;uniform sampler2D t;void main(){gl_FragColor=vec4(texture2D(t,u).rgb,1.);${END}}` }));
+  };
+  const addGlow = () => {
+    second = true; const au = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false; renderer.setRenderTarget(glowRT); renderer.clear(); renderer.render(scene, camera);
+    bloom.render(renderer, null, glowRT, 0, false); renderer.setRenderTarget(null); second = false; renderer.shadowMap.autoUpdate = au;
+    veil.material.uniforms.t.value = bloom.renderTargetsHorizontal[0].texture; const ac = renderer.autoClear; renderer.autoClear = false; veil.render(renderer); renderer.autoClear = ac;
+  };
+  const apply = () => { const h = small ? H + 90 : H; renderer.shadowMap.enabled = key.castShadow = Q.shadow; hall.userData.floor.material.uniforms.amount.value = Q.reflect ? 1 : 0; renderer.setPixelRatio(Q.ratio); renderer.setSize(W, h, false); if (Q.bloom) { if (!glowRT) makeGlow(); const w = Math.round(W * Q.ratio / 3), g = Math.round(h * Q.ratio / 3); glowRT.setSize(w, g); bloom.setSize(w, g); } };
   const size = () => { if (innerWidth === W && small && Math.abs(innerHeight - H) < 140) { measure(); return; } W = innerWidth; H = innerHeight; const h = small ? H + 90 : H; camera.aspect = W / h; camera.fov = camera.aspect < 1 ? 66 : 50; camera.updateProjectionMatrix(); U.aspect.value = camera.aspect; apply(); measure(); };
 
   const look = new Vector3(), foc = new Vector3(); let pos = 0, time = 4, px = 0, py = 0, mx = 0, my = 0;
@@ -292,11 +299,11 @@ export async function start({ canvas, scrim, animate, base = "./" }) {
     groups.forEach((g, k) => { const near = k === 5 ? 1 : 1.35; g.parent.visible = pos > k - near && pos < k + .6; const go = k === 5 || k === 0 ? 0 : smooth(clamp((scrollY - marks[k]) / innerHeight * 2 - .5, 0, 1)); g.parent.position.y = restY(k) + go * 17; g.parent.position.x = st(k).x + go * 5 + (k === 5 && !small ? 1.9 : 0); g.parent.rotation.z = go * -.4; });
     tick.forEach(([k, fn]) => { if (groups[k].parent.visible) fn(time, 1 - clamp(Math.abs(pos - k) * 1.6, 0, 1)); });
     const tf = target - Math.min(4, Math.floor(target)), mid = 1 - Math.abs(tf - .5) * 2; scrim.style.opacity = ((small ? .14 : .04) + (small ? .5 : .54) * smooth(clamp(mid * 3.4, 0, 1))).toFixed(3);
-    if (Q.bloom) composer.render(dt); else renderer.render(scene, camera);
+    renderer.render(scene, camera); if (Q.bloom) addGlow();
   }
 
   /* ---------- keep it smooth: drop effects first, sharpness last ---------- */
-  const steps = [() => { Q.ratio = Math.min(Q.ratio, 1.15); }, () => { Q.reflect = false; }, () => { Q.bloom = false; }, () => { Q.shadow = false; }, () => { Q.ratio = Math.min(Q.ratio, 1); }];
+  const steps = [() => { Q.ratio = Math.min(Q.ratio, 1.15); }, () => { Q.bloom = false; }, () => { Q.reflect = false; }, () => { Q.shadow = false; }, () => { Q.ratio = Math.min(Q.ratio, 1); }];
   let gaps = [], step = 0, before = 0, snap = null, miss = 0, done = false;
   const tune = gap => {
     if (done || gap > 400) return; gaps.push(gap); if (gaps.length < 24) return;
@@ -307,7 +314,7 @@ export async function start({ canvas, scrim, animate, base = "./" }) {
   let last = 0, raf = 0;
   const loop = now => { raf = 0; const gap = now - last, dt = Math.min(.05, gap / 1000); last = now; if (animate.on) time += dt; draw(dt); tune(gap); if (animate.on && !document.hidden) raf = requestAnimationFrame(loop); };
   const wake = () => { if (!raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } };
-  const api = { scene, camera, composer: () => composer, wake, Q, renderer, step: (t, w) => { time = t; pos = w ?? station(); draw(0); }, set: q => { Object.assign(Q, q); apply(); } };
+  const api = { wake, Q, renderer, step: (t, w) => { time = t; pos = w ?? station(); draw(0); }, set: q => { Object.assign(Q, q); apply(); } };
   size();
   if (renderer.compileAsync) { groups.forEach(g => { g.parent.visible = true; }); await renderer.compileAsync(scene, camera); }
   addEventListener("resize", () => { size(); wake(); }); addEventListener("scroll", wake, { passive: true }); document.addEventListener("visibilitychange", wake); new ResizeObserver(() => { measure(); wake(); }).observe(document.body);
